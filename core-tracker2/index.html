@@ -158,17 +158,14 @@
   }
 }
 
-/* CORE Tracker 2: ECHO-style two-desktop gallery, without step labels. */
+/* CORE Tracker 2: stacked full-width desktop screenshots, readable at 70–80vh. */
 body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery {
   --tracker-task-frame-pad-block: clamp(24px, 3.2rem, 60px);
-  --tracker-task-nav-space: calc(2.533333rem + 24px + 24px);
-  --tracker-task-viewport-media-height: max(120px, calc(100svh - var(--tracker-task-frame-pad-block) - var(--tracker-task-frame-pad-block) - var(--tracker-task-nav-space)));
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  justify-items: center;
-  column-gap: 40px;
-  row-gap: 40px;
+  --tracker-task-media-max-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 40px;
   width: calc(100% + 2 * var(--page-space));
   max-width: none;
   margin: 2.666667rem calc(-1 * var(--page-space)) 0;
@@ -179,7 +176,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery {
 }
 @supports (height: 100dvh) {
   body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery {
-    --tracker-task-viewport-media-height: max(120px, calc(100dvh - var(--tracker-task-frame-pad-block) - var(--tracker-task-frame-pad-block) - var(--tracker-task-nav-space)));
+    --tracker-task-media-max-height: 76dvh;
   }
 }
 body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-desktop-gallery__item {
@@ -195,14 +192,13 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: var(--tracker-task-viewport-media-height);
+  max-height: var(--tracker-task-media-max-height);
   object-fit: contain;
   image-rendering: auto;
   margin-inline: auto;
 }
 @media (max-width: 900px) {
   body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery {
-    grid-template-columns: minmax(0, 1fr);
     padding-inline: var(--page-space);
   }
 }
@@ -423,18 +419,26 @@ body.core-page.core-tracker2-page #scenario-overview > .case-block + .case-block
 <tr><td><strong>3</strong></td><td>Настроить связи между задачами отдельно от их создания.</td></tr>
 <tr><td><strong>4</strong></td><td>Переходить между карточками, поскольку общая иерархия задач не отображалась.</td></tr>
 </tbody></table></div></div>
-<div class="case-block"><p class="case-lead x5-copy">Переработал пользовательский сценарий с учётом выявленных проблем:</p>
-<div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Этап</th><th scope="col">Что сделал</th></tr></thead><tbody>
-<tr><td><strong>Проектирование</strong></td><td>Объединил создание и настройку задач в одном интерфейсе. Добавил дерево связей и возможность заполнять детали позднее.</td></tr>
-<tr><td><strong>Проверка решения</strong></td><td>Прошёл обновлённый сценарий и получил положительную обратную связь от бизнес-ассистента.</td></tr>
-<tr><td><strong>Оценка результата</strong></td><td><span class="case-conclusion-mark">Сократил количество кликов при создании задач на 43% — с 7 до 4.</span></td></tr>
+<div class="case-block"><p class="case-lead x5-copy">В результате переработки сценария удалось устранить выявленные проблемы:</p>
+<div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Результат</th><th scope="col">Что изменилось</th></tr></thead><tbody>
+<tr><td><strong>Положительная обратная связь</strong></td><td>Заказчик и бизнес-ассистент положительно оценили обновлённый сценарий работы с задачами.</td></tr>
+<tr><td><strong>Прозрачная иерархия задач</strong></td><td>Связи между задачами стали наглядными, появилась быстрая навигация по всей структуре поручений.</td></tr>
+<tr><td><strong>Меньше действий</strong></td><td><span class="case-conclusion-mark">Сократил количество кликов при создании связанных задач на 43% — с 7 до 4.</span></td></tr>
 </tbody></table></div>
 <div class="echo-desktop-gallery echo2-gallery--pair core-tracker-task-gallery" aria-label="Календарь задач и карточка связанных поручений CORE Tracker">
   <div class="echo-desktop-gallery__item">
-    <img class="echo-desktop-gallery__image" src="../assets/core-tracker2-backlog-calendar.webp" width="2048" height="1113" alt="Календарь задач с поручениями в CORE Tracker" loading="lazy" decoding="async" />
+    <img class="echo-desktop-gallery__image"
+      src="../assets/core-tracker2-backlog-calendar-2048w.webp"
+      srcset="../assets/core-tracker2-backlog-calendar-1024w.webp 1024w, ../assets/core-tracker2-backlog-calendar-2048w.webp 2048w, ../assets/core-tracker2-backlog-calendar-3022w.webp 3022w"
+      sizes="calc(100vw - 48px)"
+      width="3022" height="1644" alt="Календарь задач с поручениями в CORE Tracker" loading="lazy" decoding="async" />
   </div>
   <div class="echo-desktop-gallery__item">
-    <img class="echo-desktop-gallery__image" src="../assets/core-tracker2-task-links.webp" width="2048" height="1113" alt="Карточка задачи с деревом связанных поручений в CORE Tracker" loading="lazy" decoding="async" />
+    <img class="echo-desktop-gallery__image"
+      src="../assets/core-tracker2-task-links-2048w.webp"
+      srcset="../assets/core-tracker2-task-links-1024w.webp 1024w, ../assets/core-tracker2-task-links-2048w.webp 2048w, ../assets/core-tracker2-task-links-3022w.webp 3022w"
+      sizes="calc(100vw - 48px)"
+      width="3022" height="1644" alt="Карточка задачи с деревом связанных поручений в CORE Tracker" loading="lazy" decoding="async" />
   </div>
 </div></div>
 </section>
