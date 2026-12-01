@@ -158,6 +158,55 @@
   }
 }
 
+/* CORE Tracker 2: ECHO-style two-desktop gallery, without step labels. */
+body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery {
+  --tracker-task-frame-pad-block: clamp(24px, 3.2rem, 60px);
+  --tracker-task-nav-space: calc(2.533333rem + 24px + 24px);
+  --tracker-task-viewport-media-height: max(120px, calc(100svh - var(--tracker-task-frame-pad-block) - var(--tracker-task-frame-pad-block) - var(--tracker-task-nav-space)));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  column-gap: 40px;
+  row-gap: 40px;
+  width: calc(100% + 2 * var(--page-space));
+  max-width: none;
+  margin: 2.666667rem calc(-1 * var(--page-space)) 0;
+  padding: var(--tracker-task-frame-pad-block) clamp(32px, 4vw, 64px);
+  background: #f4f4f4;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+@supports (height: 100dvh) {
+  body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery {
+    --tracker-task-viewport-media-height: max(120px, calc(100dvh - var(--tracker-task-frame-pad-block) - var(--tracker-task-frame-pad-block) - var(--tracker-task-nav-space)));
+  }
+}
+body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-desktop-gallery__item {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+}
+body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-desktop-gallery__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: var(--tracker-task-viewport-media-height);
+  object-fit: contain;
+  image-rendering: auto;
+  margin-inline: auto;
+}
+@media (max-width: 900px) {
+  body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--page-space);
+  }
+}
+
 /* CORE Tracker 2: full-width media slots for the two upcoming walkthrough videos. */
 .core-page.x5-page .core-tracker-video-frame{
   display:flex; align-items:center; justify-content:center; box-sizing:border-box;
@@ -378,8 +427,14 @@
 <tr><td><strong>Проверка решения</strong></td><td>Прошёл обновлённый сценарий и получил положительную обратную связь от бизнес-ассистента.</td></tr>
 <tr><td><strong>Оценка результата</strong></td><td><span class="case-conclusion-mark">Сократил количество кликов при создании задач на 43% — с 7 до 4.</span></td></tr>
 </tbody></table></div>
-<!-- Placeholder: replace this gray frame with the approved scenario screenshot. -->
-<div class="core-tracker-video-frame" aria-hidden="true"></div></div>
+<div class="echo-desktop-gallery echo2-gallery--pair core-tracker-task-gallery" aria-label="Календарь задач и карточка связанных поручений CORE Tracker">
+  <div class="echo-desktop-gallery__item">
+    <img class="echo-desktop-gallery__image" src="../assets/core-tracker2-backlog-calendar.webp" width="2048" height="1113" alt="Календарь задач с поручениями в CORE Tracker" loading="lazy" decoding="async" />
+  </div>
+  <div class="echo-desktop-gallery__item">
+    <img class="echo-desktop-gallery__image" src="../assets/core-tracker2-task-links.webp" width="2048" height="1113" alt="Карточка задачи с деревом связанных поручений в CORE Tracker" loading="lazy" decoding="async" />
+  </div>
+</div></div>
 </section>
 
 <section class="case-section" id="scenario-context" data-case-section data-nav-anchor="scenario-context">
