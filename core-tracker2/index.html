@@ -221,6 +221,8 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
 .core-tracker2-page :is(#scenario-result,#scenario-overview) .core-tracker-result-metric{white-space:nowrap}
 .core-tracker2-page :is(#scenario-result,#scenario-overview) .core-tracker-result-percent{font-family:Arial,sans-serif;font-size:20px;font-weight:400;line-height:1;}
 .core-tracker2-page #scenario-overview .case-block>.case-lead:first-child{margin-top:0}
+/* Compact spacing between the three steps of one scenario, without changing global section rhythm. */
+body.core-page.core-tracker2-page #scenario-overview > .case-block + .case-block { margin-top: 40px !important; }
 .core-page.x5-page .core-tracker-result-table td:nth-child(n+2),.core-page.x5-page .core-tracker-result-table th:nth-child(n+2){text-align:center}
 @media(max-width:640px){.core-page.x5-page .core-tracker-video-frame{min-height:185px;padding:14px}}
 
