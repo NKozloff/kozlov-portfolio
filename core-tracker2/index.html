@@ -358,11 +358,11 @@ body.core-page.core-tracker2-page #scenario-overview > .case-block + .case-block
       <img
         class="core-tracker-intro__cover-image"
         src="../assets/core-tracker2-notes-cover-2048w.webp"
-        srcset="../assets/core-tracker2-notes-cover-1024w.webp 1024w, ../assets/core-tracker2-notes-cover-2048w.webp 2048w, ../assets/core-tracker2-notes-cover-2267w.webp 2267w"
+        srcset="../assets/core-tracker2-notes-cover-1024w.webp 1024w, ../assets/core-tracker2-notes-cover-2048w.webp 2048w, ../assets/core-tracker2-notes-cover-3022w.webp 3022w"
         sizes="134svh"
         alt="Интерфейс заметок CORE Tracker с открытой заметкой On-call Guidelines"
-        width="2267"
-        height="1233"
+        width="3022"
+        height="1644"
         fetchpriority="high"
         decoding="async"
       />
@@ -490,6 +490,41 @@ body.core-page.core-tracker2-page #scenario-overview > .case-block + .case-block
 <tr><td>Возможность увидеть иерархию задач целиком</td><td>✗</td><td>✓</td></tr>
 <tr><td><strong>Количество кликов</strong></td><td><strong>7</strong></td><td><strong>4 (−43%)</strong></td></tr>
 </tbody></table></div></div>
+</section>
+
+<section class="case-section" id="notes" data-case-section data-nav-anchor="notes">
+<div class="case-block case-block--section-start"><p class="case-section__label">Заметки</p><h2 class="case-heading">Снизил риски утечки конфиденциальных данных, запустив собственный модуль заметок</h2></div>
+<div class="case-block"><p class="case-lead x5-copy">В ходе брифинга выделил 2 сценария использования заметок:</p>
+<div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Сценарий</th><th scope="col">Потребность</th></tr></thead><tbody>
+<tr><td><strong>Личные заметки</strong></td><td>Сохранять личную и рабочую информацию независимо от задач.</td></tr>
+<tr><td><strong>Заметки к задачам</strong></td><td>Фиксировать рабочий контекст и связывать его с конкретными поручениями.</td></tr>
+</tbody></table></div></div>
+<div class="case-block"><p class="case-lead x5-copy">Восстановил AS-IS для обоих сценариев:</p>
+<div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:8%"><col style="width:60%"></colgroup><thead><tr><th scope="col">Сценарий</th><th scope="col">Шаг</th><th scope="col">Действие</th></tr></thead><tbody>
+<tr><td rowspan="2"><strong>Личные заметки</strong></td><td>1</td><td>Создавал запись в системных «Заметках» iPhone.</td></tr>
+<tr><td>2</td><td>Хранил, просматривал и редактировал запись в стороннем приложении.</td></tr>
+<tr><td rowspan="3"><strong>Заметки к задачам</strong></td><td>1</td><td>Фиксировал информацию в системных «Заметках» iPhone.</td></tr>
+<tr><td>2</td><td>Находил нужную запись на телефоне или компьютере и копировал содержимое.</td></tr>
+<tr><td>3</td><td>Открывал карточку задачи в платформе и вручную вставлял текст.</td></tr>
+</tbody></table></div>
+<p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">По итогам анализа разделил решение на 2 задачи: создание отдельного модуля заметок и возможность прикреплять заметки к поручениям в разделе задач.</span></p></div>
+<div class="case-block"><p class="case-lead x5-copy">Выявил 3 ключевые проблемы существующего сценария:</p>
+<div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Проблема</th><th scope="col">Описание</th></tr></thead><tbody>
+<tr><td><strong>Конфиденциальность</strong></td><td>Личная и деловая информация хранилась за пределами собственной платформы.</td></tr>
+<tr><td><strong>Отсутствие связи с задачами</strong></td><td>Заметку нельзя было прикрепить как самостоятельный документ — только скопировать текст в ограниченное поле.</td></tr>
+<tr><td><strong>Лишние действия</strong></td><td>Для переноса информации приходилось переключаться между приложениями и вручную копировать записи.</td></tr>
+</tbody></table></div></div>
+<div class="case-block"><p class="case-lead x5-copy">В ходе брифинга выделил Jobs to Be Done и определил функциональность нового модуля:</p>
+<div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Jobs to Be Done</th><th scope="col">Что предусмотрел</th></tr></thead><tbody>
+<tr><td><strong>Систематизировать информацию</strong></td><td>Папки и теги для группировки заметок.</td></tr>
+<tr><td><strong>Быстро фиксировать информацию</strong></td><td>Текстовый и голосовой ввод через микрофон.</td></tr>
+<tr><td><strong>Создавать и редактировать документы</strong></td><td>Редактор с форматированием, списками, ссылками, таблицами и вложениями.</td></tr>
+<tr><td><strong>Быстро находить записи</strong></td><td>Поиск и 3-колоночную структуру: навигация, список, редактор.</td></tr>
+<tr><td><strong>Сохранять контекст задач</strong></td><td>Привязку заметок к конкретным поручениям.</td></tr>
+<tr><td><strong>Управлять доступом</strong></td><td>Личные и общие заметки с настройкой прав доступа.</td></tr>
+</tbody></table></div>
+<p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">Предусмотрел импорт существующих заметок из сторонних сервисов. После обсуждения заказчик отказался от этой функции в пользу постепенного перехода на новый модуль.</span></p></div>
+<div class="case-block"><h2 class="case-heading">Уже в 1-й итерации запустили модуль, закрыв все 6 выявленных Jobs to Be Done.</h2></div>
 </section>
 </div>
 <nav class="core-nav" aria-label="Разделы кейса" aria-hidden="true" inert>
