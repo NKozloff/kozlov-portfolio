@@ -6,7 +6,7 @@
   <meta name="description" content="Переработка UX UI консьерж-сервиса и упрощение ключевых рабочих сценариев с помощью AI без Figma. Кейс продуктового дизайнера Никиты Козлова." />
   <title>Переосмыслил UX UI консьерж-сервиса и упростил ключевые рабочие сценарии, используя AI вместо Figma — Козлов Никита</title>
   <link rel="icon" href="../favicon.ico?v=240" sizes="any" />
-  <link rel="stylesheet" href="../styles.css?v=368-core-tracker-grid" />
+  <link rel="stylesheet" href="../styles.css?v=427-unified-nav" />
 <style>
 .x5-page .core-intro__media{background:#f4f4f4}
 .x5-page .x5-intro__media{justify-content:flex-end;align-items:center;background:#f4f4f4}
@@ -232,7 +232,6 @@ body.core-page.core-tracker2-page .case-block > .case-lead + .x5-conclusion { ma
   }
 }
 /* Long product links: keep the shared submenu inside the viewport, anchored to the toggle's right edge. */
-body.core-tracker2-page .core-nav__submenu { left: auto; right: 0; }
 /* CORE Tracker 2 only: restore spacing before Problem after the new Context section. */
 .core-tracker2-page .case-body > #context + #problem {
   margin-top: 6.912rem !important;
@@ -260,52 +259,6 @@ body.core-tracker2-page .core-nav__submenu { left: auto; right: 0; }
   border-radius: 50%;
   background: currentColor;
 }
-/* Light bottom anchor bar (page-scoped). */
-body.core-tracker2-page .core-nav {
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  max-width: none;
-  height: auto;
-  padding: 12px;
-  box-sizing: border-box;
-  background: #ffffff;
-  border-top: 1px solid #dedede;
-  transform: translateY(110%);
-}
-body.core-tracker2-page .core-nav.is-visible { transform: translateY(0); }
-body.core-tracker2-page .core-nav__list {
-  height: auto;
-  padding: 0;
-}
-body.core-tracker2-page .core-nav__link {
-  color: var(--muted);
-  padding: 6px 12px;
-  border-radius: 8px;
-}
-body.core-tracker2-page .core-nav__toggle { padding: 6px 12px; border-radius: 8px; }
-body.core-tracker2-page .core-nav__sublink { border-radius: 8px; }
-body.core-tracker2-page .core-nav__link:hover,
-body.core-tracker2-page .core-nav__link:focus-visible,
-body.core-tracker2-page .core-nav__link[aria-current="location"] { color: #000000; }
-body.core-tracker2-page .core-nav__link[aria-current="location"],
-body.core-tracker2-page .core-nav__sublink[aria-current="location"],
-body.core-tracker2-page .core-nav__toggle.is-current { background: #f4f4f4; color: #000000; }
-body.core-tracker2-page .core-nav__toggle { color: var(--muted); }
-body.core-tracker2-page .core-nav__toggle:hover,
-body.core-tracker2-page .core-nav__toggle:focus-visible { color: #000000; }
-body.core-tracker2-page .core-nav__submenu {
-  background: #ffffff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-}
-body.core-tracker2-page .core-nav__sublink { color: var(--muted); }
-body.core-tracker2-page .core-nav__sublink:hover,
-body.core-tracker2-page .core-nav__sublink:focus-visible,
-body.core-tracker2-page .core-nav__sublink[aria-current="location"] { color: #000000; }
-body.core-tracker2-page .core-nav__link:focus-visible,
-body.core-tracker2-page .core-nav__toggle:focus-visible,
-body.core-tracker2-page .core-nav__sublink:focus-visible { outline-color: #000000; }
 </style>
 </head>
 <body class="core-page core-page--condensed typography-only x5-page core-tracker2-page">
