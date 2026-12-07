@@ -5474,3 +5474,27 @@ a.core-intro__project-link {
 .core-page .core-nav__link:focus-visible,
 .core-page .core-nav__toggle:focus-visible,
 .core-page .core-nav__sublink:focus-visible { outline-color: #000000; }
+
+/* v428 — shared "Мой вклад" bullet list (from the CORE Tracker case). */
+.core-tracker-intro__value-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.core-tracker-intro__value-list li {
+  position: relative;
+  padding-left: 16px;
+}
+.core-tracker-intro__value-list li + li {
+  margin-top: 4px;
+}
+.core-tracker-intro__value-list li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
