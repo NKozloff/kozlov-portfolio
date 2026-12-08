@@ -12,17 +12,165 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=240" />
     <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png?v=240" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=240" />
-<link rel="stylesheet" href="../styles.css?v=427-unified-nav" />
+<link rel="stylesheet" href="../styles.css?v=434-case-rhythm" />
+    <style>
+      /* CORE layout surface. Shared vertical rhythm and tokens live in styles.css. */
+      .core-case-page .case-body .content-group {
+        width: min(100%, 720px);
+        max-width: 720px;
+        margin-inline: auto;
+      }
+
+      /* Proxy internal flow: scheme plus following text groups. */
+      #proxy .proxy-flow {
+        display: flex;
+        flex-direction: column;
+        gap: var(--case-gap-block);
+      }
+
+      @media (max-width: 1279px) {
+        #agreed-chats .chats-header {
+          display: flex;
+          flex-direction: column;
+          gap: var(--case-gap-label);
+        }
+        #agreed-chats .chats-header > .case-section__label {
+          position: static !important;
+          width: min(100%, 720px) !important;
+          max-width: 720px !important;
+          margin: 0 auto !important;
+          white-space: normal !important;
+        }
+      }
+
+      @media (max-width: 1599px) {
+        #agreed-contact .contact-header {
+          display: flex;
+          flex-direction: column;
+          gap: var(--case-gap-label);
+        }
+        #agreed-contact .contact-header > .case-section__label {
+          position: static !important;
+          width: min(100%, 720px) !important;
+          max-width: 720px !important;
+          margin: 0 auto !important;
+          white-space: normal !important;
+        }
+      }
+
+      @media (max-width: 1399px) {
+        #agreed-notifications .notifications-header {
+          display: flex;
+          flex-direction: column;
+          gap: var(--case-gap-label);
+        }
+        #agreed-notifications .notifications-header > .case-section__label {
+          position: static !important;
+          width: min(100%, 720px) !important;
+          max-width: 720px !important;
+          margin: 0 auto !important;
+          white-space: normal !important;
+        }
+      }
+
+      @media (max-width: 1399px) {
+        #onboarding .onboarding-header {
+          display: flex;
+          flex-direction: column;
+          gap: var(--case-gap-label);
+        }
+        #onboarding .onboarding-header > .case-section__label {
+          position: static !important;
+          width: min(100%, 720px) !important;
+          max-width: 720px !important;
+          margin: 0 auto !important;
+          white-space: normal !important;
+        }
+      }
+
+      @media (max-width: 999px) {
+        #branding .branding-header {
+          display: flex;
+          flex-direction: column;
+          gap: var(--case-gap-label);
+        }
+        #branding .branding-header > .case-section__label {
+          position: static !important;
+          width: min(100%, 720px) !important;
+          max-width: 720px !important;
+          margin: 0 auto !important;
+          white-space: normal !important;
+        }
+      }
+
+      /* Onboarding table and status icons (component-level styles). */
+      #onboarding .onboarding-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+      }
+      #onboarding .onboarding-table th:first-child,
+      #onboarding .onboarding-table td:first-child {
+        width: 24% !important;
+      }
+      #onboarding .onboarding-table th:nth-child(2),
+      #onboarding .onboarding-table td:nth-child(2) {
+        width: 18% !important;
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+      #onboarding .onboarding-table td:nth-child(2) {
+        text-align: center !important;
+        vertical-align: middle !important;
+      }
+      #onboarding .onboarding-table th:last-child,
+      #onboarding .onboarding-table td:last-child {
+        width: 58% !important;
+      }
+      #onboarding .onboarding-status {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        vertical-align: middle;
+      }
+      #onboarding .onboarding-status--no {
+        background-color: #8a8a8a;
+        -webkit-mask: url("../assets/icon-close.svg") center / contain no-repeat;
+        mask: url("../assets/icon-close.svg") center / contain no-repeat;
+      }
+      #onboarding .onboarding-status--yes {
+        color: #959923;
+      }
+      @media (max-width: 687px) {
+        #onboarding .onboarding-table {
+          min-width: 600px;
+        }
+        #onboarding .onboarding-table th:first-child,
+        #onboarding .onboarding-table td:first-child {
+          width: 26% !important;
+        }
+        #onboarding .onboarding-table th:nth-child(2),
+        #onboarding .onboarding-table td:nth-child(2) {
+          width: 16% !important;
+        }
+        #onboarding .onboarding-table th:last-child,
+        #onboarding .onboarding-table td:last-child {
+          width: 58% !important;
+        }
+      }
+</style>
   </head>
-  <body class="core-page core-page--condensed typography-only">
+  <body class="core-page core-page--condensed typography-only core-case-page">
     <main class="core-intro" id="cover">
       <section class="core-intro__copy" aria-labelledby="core-title">
-        <h1 class="core-intro__title" id="core-title">Выявил 5 сценариев потенциального раскрытия пользовательских данных и спроектировал механики их предотвращения</h1>
+        <h1 class="core-intro__title" id="core-title">Закрыл 4 потенциальные точки раскрытия данных пользователя в мессенджере</h1>
 
         <div class="core-intro__details">
           <section class="core-intro__group">
             <p class="core-intro__label">Мой вклад</p>
-            <p class="core-intro__value">Discovery, UX/UI Design, Usability Testing, Branding</p>
+            <ul class="core-intro__value core-tracker-intro__value-list">
+              <li>Выявил 4 точки потенциального раскрытия данных.</li>
+              <li>Спроектировал механики предотвращения раскрытия данных.</li>
+            </ul>
           </section>
         </div>
 
@@ -70,21 +218,28 @@
 
     <div class="case-body">
       <!-- CORE — начало кейса: проблема и задача -->
-      <section class="case-section" id="problem" data-case-section data-nav-anchor="problem">
-        <div class="case-block case-block--section-start case-block--intro-text">
-          <p class="case-section__label">Проблема</p>
-          <h2 class="case-heading">В работу поступил закрытый мессенджер с рисками раскрытия конфиденциальных данных</h2>
-          <p class="case-lead">Заказчик использовал его для общения с бизнес-партнёрами и ближайшим кругом сотрудников. На встрече с командой выяснил, что риск раскрытия информации собеседниками мешал владельцу мессенджера полноценно вести рабочие коммуникации.</p>
-        </div>
-      </section>
+      <div class="core-opening-sections scenario-group">
+        <section class="case-section" id="problem" data-case-section data-nav-anchor="problem">
+          <div class="case-block case-block--section-start case-block--intro-text">
+            <p class="case-section__label">Проблема</p>
+            <h2 class="case-heading">Риск раскрытия данных ограничивал рабочие коммуникации заказчика в собственном мессенджере</h2>
+            <p class="case-lead">Заказчик использовал закрытый мессенджер для общения с бизнес-партнёрами и ближайшим кругом сотрудников.</p>
+          </div>
+        </section>
 
-
-      <section class="case-section" id="task" data-case-section data-nav-anchor="task">
-        <div class="case-block case-block--section-start case-block--intro-text">
-          <p class="case-section__label">Задача</p>
-          <h2 class="case-heading">Выявить сценарии раскрытия данных и спроектировать механизмы их предотвращения</h2>
-        </div>
-      </section>
+        <section class="case-section" id="task" data-case-section data-nav-anchor="task">
+          <div class="case-block case-block--section-start case-block--intro-text">
+            <p class="case-section__label">Задача</p>
+            <h2 class="case-heading">Закрыть точки раскрытия пользовательских данных</h2>
+            <div class="case-task-copy semantic-block__body">
+              <p>Работа включала два направления:</p>
+              <ul class="core-intro__value core-tracker-intro__value-list">
+                <li>Спроектировать механики защиты в сценариях, обозначенных заказчиком.</li>
+                <li>Выявить дополнительные точки раскрытия данных и спроектировать механики их предотвращения.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
       <!-- Ранее опубликованный блок «Проблема» сохранён без изменений для возможного возврата. -->
       <template id="core-previous-problem-backup">
@@ -122,168 +277,64 @@
       </template>
 
       <section class="case-section" id="discovery" data-case-section data-nav-anchor="discovery">
-        <!-- Блок «Почему не взять готовое приложение?» временно скрыт. Оригинал сохранён для возможного возврата. -->
-        <template id="core-ready-app-backup">
-        <div class="case-block case-block--reference">
-          <h2 class="case-heading">Почему не взять готовое приложение?</h2>
-
-          <div class="case-reference-story">
-            <p>
-              Сначала я проверил, можно ли вообще не проектировать отдельный продукт. Сравнил privacy-first мессенджеры по требованиям, которые мы уже зафиксировали: сервис не должен знать, кто пользователь, и не должен получать доступ к содержимому переписки.
-            </p>
-            <p>
-              Ближе всего оказался Briar: он не требует привычного профиля, данные хранятся локально, а передача построена вокруг защищённых соединений. По уровню приватности это был реальный вариант, поэтому мы принесли его клиенту как альтернативу собственной разработке.
-            </p>
-            <p class="case-highlight">
-              <span class="case-conclusion-mark">Клиент отказался: ему нужен был закрытый продукт, которым можно управлять самостоятельно, и собственный визуальный язык. Поэтому готовое приложение осталось референсом, а не решением.</span>
-            </p>
-          </div>
-        </div>
-        </template>
-
-        <!-- Discovery: зоны и точки раскрытия данных (6 уникальных точек) -->
-        <div class="case-block case-block--section-start case-block--discovery-risk-map">
+        <div class="case-block case-block--section-start">
           <p class="case-section__label">Discovery</p>
-          <h2 class="case-heading">Изучил архитектуру мессенджера и выделил 3 зоны риска раскрытия данных и 5 точек риска приватности</h2>
-          <p class="discovery-evidence-copy">Разобрал, как устроены передача, отображение и хранение информации, а также действия участников общения.</p>
-          <div class="case-outline-table-wrap discovery-wide-table-wrap">
-            <table aria-label="Шесть точек раскрытия данных в четырёх зонах риска" class="case-outline-table discovery-risk-table">
-<colgroup><col style="width:21%"/><col style="width:27%"/><col style="width:52%"/></colgroup>
-<thead>
-<tr><th scope="col">Зона риска</th><th scope="col">Раздел</th><th scope="col">Где раскрываются данные</th></tr>
-</thead>
-<tbody>
-<tr>
-<td class="discovery-risk-zone" rowspan="3">Коммуникация</td>
-<td>Добавление контакта</td>
-<td>Раскрытие <strong>имени</strong> и <strong>номера телефона</strong> при обмене контактными данными.</td>
-</tr>
-<tr>
-<td>Чаты</td>
-<td><strong>Распространение сообщений и документов</strong> через пересылку, скриншоты и сохранение файлов.</td>
-</tr>
-<tr>
-<td>Звонок</td>
-<td><strong>Раскрытие содержания разговора</strong> при включении громкой связи или записи звонка собеседником.</td>
-</tr>
-<tr>
-<td class="discovery-risk-zone" rowspan="1">Подключение</td>
-<td>Прокси</td>
-<td><strong>Передача сетевых данных</strong> вне защищённого маршрута.</td>
-</tr>
-<tr>
-<td class="discovery-risk-zone" rowspan="1">Отображение данных</td>
-<td>Системные уведомления</td>
-<td><strong>Отображение имени собеседника и текста сообщения</strong> на заблокированном экране.</td>
-</tr>
-
-</tbody>
-</table>
-          </div>
+          <h2 class="case-heading">Выявил 4 точки раскрытия данных</h2>
         </div>
 
-        <!-- Discovery: согласованная матрица приоритизации -->
-        <div class="case-block case-block--discovery-priority">
-          <h2 class="case-heading">Оценил риски, чтобы определить приоритеты защиты</h2>
-          <p class="discovery-evidence-copy">Для приоритизации использовал три критерия: критичность возможной утечки, значимость сценария для заказчика и техническую реализуемость защиты.</p>
-          <div class="case-outline-table-wrap discovery-wide-table-wrap">
-            <table class="case-outline-table discovery-priority-table" aria-label="Приоритеты защиты и реализуемость">
-              <colgroup><col style="width:12%"><col style="width:18%"><col style="width:32%"><col style="width:38%"></colgroup>
-              <thead><tr><th scope="col">Приоритет</th><th scope="col">Точка риска</th><th scope="col">Почему такой приоритет</th><th scope="col">Реализуемость</th></tr></thead>
-              <tbody>
-                <tr><td class="discovery-priority-num">01</td><td>Прокси</td><td>При сбое прокси данные могут передаваться вне защищённого маршрута.</td><td><strong>Средняя</strong> — требуется сеть резервных прокси с автоматическим переключением.</td></tr>
-                <tr><td class="discovery-priority-num">02</td><td>Звонок</td><td>Основной способ коммуникации с партнёрами.</td><td><strong>Частичная</strong> — невозможно исключить запись разговора на другом устройстве.</td></tr>
-                <tr><td class="discovery-priority-num">03</td><td>Чаты</td><td>Через переписку передаются конфиденциальные сообщения и файлы.</td><td><strong>Частичная</strong> — невозможно полностью предотвратить копирование данных вне приложения.</td></tr>
-                <tr><td class="discovery-priority-num">04</td><td>Добавление контакта</td><td>Новые контакты добавляются раз в 1–2 месяца.</td><td><strong>Высокая</strong> — можно устанавливать связь без передачи имени и телефона.</td></tr>
-                <tr><td class="discovery-priority-num">05</td><td>Уведомления</td><td>Данные могут отображаться на заблокированном экране.</td><td><strong>Высокая</strong> — можно скрыть содержание уведомлений.</td></tr>
-                
-              </tbody>
-            </table>
+        <div class="content-group">
+          <div class="semantic-block">
+            <p class="case-lead">Проанализировал архитектуру мессенджера и особенности поведения его пользователей.</p>
+            <div class="case-outline-table-wrap">
+              <table class="case-outline-table" aria-label="Четыре точки раскрытия данных">
+                <colgroup><col style="width: 34%"><col style="width: 66%"></colgroup>
+                <thead><tr><th scope="col">Раздел</th><th scope="col">Сценарий раскрытия данных</th></tr></thead>
+                <tbody>
+                  <tr><td>Прокси</td><td>Передача данных вне защищённого соединения при сбое прокси.</td></tr>
+                  <tr><td>Добавление контакта</td><td>Раскрытие персональных данных при обмене контактами.</td></tr>
+                  <tr><td>Чаты</td><td>Распространение содержимого переписки через скриншоты и пересылку сообщений.</td></tr>
+                  <tr><td>Уведомления</td><td>Отображение имени собеседника и текста сообщения на заблокированном экране.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semantic-block">
+            <p class="case-highlight"><span class="case-conclusion-mark">В первую очередь требовалось закрыть точки раскрытия данных уже зарегистрированных пользователей мессенджера.</span></p>
           </div>
         </div>
-
-
       </section>
+      </div>
 
-      <section class="case-section" id="scenarios">
+      <section class="case-section scenario-group" id="scenarios">
         <!-- Новая история о прокси: первый приоритет после Discovery. -->
         <div class="case-block case-block--proxy-new case-block--section-start" id="proxy">
-          <p class="case-section__label">Соединение</p>
-          <h2 class="case-heading">Выявил отсутствие контроля над состоянием защищённого подключения</h2>
-          <p class="proxy-copy">
-            Выяснил, что прокси уже используется, но никак не представлен в интерфейсе. Здесь даже не понадобилось строить CJM: искать проблемы в существующем сценарии было бессмысленно — самого сценария взаимодействия с прокси просто не было.
-          </p>
+          <p class="case-section__label">Проектирование / Прокси</p>
+          <h2 class="case-heading">Предусмотрел защиту данных при потере соединения с прокси</h2>
 
-        <div class="case-outline-table-wrap proxy-table-wrap ">
-                  <table class="case-outline-table proxy-table" aria-label="Проблема: К чему приводит">
-                    <thead><tr><th scope="col">Проблема</th><th scope="col">К чему приводит</th></tr></thead>
-                    <tbody>
-                      <tr>
-                        <td><strong>Не отображается статус подключения</strong></td><td>Пользователь не понимает, активно ли защищённое соединение и не прервалось ли оно.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Не отображаются данные сервера</strong></td><td>Невозможно узнать, к какому прокси подключено приложение и в какой стране он находится.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Нет управления подключением</strong></td><td>Пользователь не может самостоятельно сменить сервер при сбое или ухудшении связи.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-        </div>
+          <div class="content-group">
+            <div class="semantic-block">
+              <p class="proxy-copy">Проанализировал существующую логику работы прокси, построил User Flow и выявил три проблемы:</p>
+              <ul class="core-intro__value core-tracker-intro__value-list">
+                <li>Пользователь не мог контролировать состояние подключения.</li>
+                <li>Пользователь не мог управлять подключением.</li>
+                <li>Не были предусмотрены fallback-сценарии при потере соединения.</li>
+              </ul>
+            </div>
 
-        <div class="case-block case-block--proxy-new">
-          <h2 class="case-heading">Разработал систему из четырёх статусов подключения</h2>
-          <p class="proxy-copy">Чтобы пользователь понимал состояние соединения и мог реагировать на сбои, предусмотрел четыре статуса.</p>
-        <div class="case-outline-table-wrap proxy-table-wrap ">
-                  <table class="case-outline-table proxy-table" aria-label="Статус: Что видит и понимает пользователь">
-                    <thead><tr><th scope="col">Статус</th><th scope="col">Что видит и понимает пользователь</th></tr></thead>
-                    <tbody>
-                      <tr>
-                        <td><strong>Подключение</strong></td><td>Приложение устанавливает защищённое соединение.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Подключено</strong></td><td>Защищённое соединение установлено и активно.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Переподключение</strong></td><td>Текущий сервер недоступен, приложение переключается на резервный.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Нет подключения</strong></td><td>Защищённое соединение отсутствует, передача данных приостановлена.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-        </div>
+            <div class="semantic-block">
+              <p class="proxy-copy">Спроектировал следующие механики:</p>
+              <ul class="core-intro__value core-tracker-intro__value-list">
+                <li>Система из 4 статусов подключения.</li>
+                <li>Автоматическое переключение на резервный сервер.</li>
+                <li>Возможность ручного выбора сервера.</li>
+                <li>Блокировка передачи данных при отсутствии защищённого соединения.</li>
+              </ul>
+            </div>
+          </div>
 
-        <div class="case-block case-block--proxy-new">
-          <h2 class="case-heading">Продумал резервные маршруты и поведение приложения при потере соединения</h2>
-          <p class="proxy-copy">Одних статусов было недостаточно: нужно было обеспечить автоматическое восстановление подключения и исключить передачу данных в обход прокси.</p>
-          <p class="proxy-copy">Для этого разработал схему переходов между серверами и предусмотрел fallback-сценарии.</p>
-        <div class="case-outline-table-wrap proxy-table-wrap ">
-                  <table class="case-outline-table proxy-table" aria-label="Сценарий: Поведение приложения">
-                    <thead><tr><th scope="col">Сценарий</th><th scope="col">Поведение приложения</th></tr></thead>
-                    <tbody>
-                      <tr>
-                        <td><strong>Прокси работает</strong></td><td>Соединение активно, коммуникации доступны.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Прокси отключился</strong></td><td>Передача приостанавливается, запускается поиск резервного сервера.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Резервный прокси найден</strong></td><td>Приложение автоматически восстанавливает подключение.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Все прокси недоступны</strong></td><td>Сообщения, звонки и передача файлов блокируются; локальные данные остаются доступны.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Ручной выбор сервера</strong></td><td>При сбое приложение предлагает сменить сервер или включить автовыбор.</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-          <p class="case-highlight proxy-conclusion"><span class="case-conclusion-mark">Приоритет отдал конфиденциальности: если восстановить защищённое соединение невозможно, приложение прекращает сетевую передачу, но остаётся доступным для просмотра локальных данных.</span></p>
-          <div class="proxy-visual proxy-visual--flow" data-asset-slot="proxy-fallback-flow">
+          <div class="proxy-flow">
+            <div class="proxy-visual proxy-visual--flow" data-asset-slot="proxy-fallback-flow">
             <img
               class="proxy-visual__flow-image"
               src="../assets/core-proxy-fallback-flow-v1.png"
@@ -294,45 +345,31 @@
               alt="Схема резервных маршрутов Proxy: переключение серверов, переподключение и действия при отсутствии соединения"
             />
           </div>
-        </div>
+            <div class="content-group">
+              <div class="semantic-block">
+                <p class="case-highlight proxy-conclusion"><span class="case-conclusion-mark">Конфиденциальность данных поставил выше доступности коммуникаций: при потере защищённого соединения приложение блокирует передачу данных, сохраняя доступ к локальной информации.</span></p>
+              </div>
 
-        <div class="case-block case-block--proxy-new">
-          <h2 class="case-heading">Сравнил три подхода к управлению подключением</h2>
-          <p class="proxy-copy">Нужно было найти баланс между автоматической защитой и возможностью пользователя контролировать соединение.</p>
-        <div class="case-outline-table-wrap proxy-table-wrap proxy-table-wrap--three">
-                  <table class="case-outline-table proxy-table" aria-label="Подход: Недостаток">
-                    <thead><tr><th scope="col">Подход</th><th scope="col">Преимущество</th><th scope="col">Недостаток</th></tr></thead>
+              <div class="semantic-block">
+                <p class="proxy-copy">Рассмотрел 2 подхода к управлению подключением:</p>
+                <div class="case-outline-table-wrap proxy-table-wrap">
+                  <table class="case-outline-table proxy-table" aria-label="Подход: Ограничения">
+                    <thead><tr><th scope="col">Подход</th><th scope="col">Ограничения</th></tr></thead>
                     <tbody>
-                      <tr>
-                        <td><strong>Только статусы</strong></td><td>Простое взаимодействие.</td><td>Нет управления подключением.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Ручной выбор сервера</strong></td><td>Полный контроль выбора.</td><td>Требует постоянного участия пользователя.</td>
-                      </tr>
-                      <tr>
-                        <td><strong>Автоматическое подключение + ручной выбор</strong></td><td>Не отвлекает от общения, сохраняет возможность управления.</td><td>Более сложная логика состояний.</td>
-                      </tr>
+                      <tr><td><strong>Ручной выбор сервера</strong></td><td>Требует участия пользователя при сбоях.</td></tr>
+                      <tr><td><strong>Автоматическое подключение с возможностью ручного выбора</strong></td><td>Усложняет логику состояний системы.</td></tr>
                     </tbody>
                   </table>
                 </div>
-          <p class="case-highlight proxy-conclusion"><span class="case-conclusion-mark">Выбрал автоматическое подключение с возможностью ручного выбора сервера. Приложение самостоятельно восстанавливает соединение, пользователь видит его состояние и при необходимости может вмешаться.</span></p>
-          <p class="proxy-copy">Если все защищённые маршруты недоступны, сетевая передача останавливается.</p>
-        </div>
+              </div>
 
-        <div class="case-block case-block--proxy-new case-block--ux-metrics" data-ux-metrics="proxy">
-          <h2 class="case-heading">Определил критерии успешного взаимодействия с защищённым подключением</h2>
-          <div class="case-outline-table-wrap proxy-table-wrap proxy-table-wrap--three">
-            <table class="case-outline-table proxy-table" aria-label="UX-метрики сценария: proxy">
-              <thead><tr><th scope="col">Ключевая UX-метрика</th><th scope="col">Что хотим понять</th><th scope="col">Способ проверки</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Понимание статусов (Comprehension Rate)</strong></td><td>Правильно ли пользователь понимает, защищено ли соединение и что означают разные состояния.</td><td>Показываем состояния подключения и просим объяснить их значение без подсказок.</td></tr>
-                <tr><td><strong>Успешность действий при сбое (Task Success Rate)</strong></td><td>Может ли пользователь самостоятельно сориентироваться при потере соединения и выбрать доступное действие.</td><td>Моделируем сбой в прототипе и наблюдаем, как участник восстанавливает подключение.</td></tr>
-              </tbody>
-            </table>
+              <div class="semantic-block">
+                <p class="case-highlight proxy-conclusion"><span class="case-conclusion-mark">Выбрал второй подход: пользователь не отвлекается от рабочих коммуникаций, но при необходимости может самостоятельно управлять подключением.</span></p>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div class="case-block case-block--proxy-new case-block--prototype-showcase">
+          <div class="case-block case-block--proxy-new case-block--prototype-showcase">
           <div class="proxy-visual proxy-visual--prototype proxy-prototype-stage proxy-prototype-stage--single-scenario" data-asset-slot="proxy-interactive-prototype" aria-label="Демонстрация успешного подключения Proxy">
             <div class="proxy-scenario-list" role="group" aria-label="Сценарии подключения">
               <button class="proxy-scenario is-active" type="button" data-proxy-scenario="success" aria-pressed="true" title="Остановить демонстрацию">
@@ -379,269 +416,64 @@
             <div class="proxy-demo-bubble" role="status" aria-live="polite" aria-atomic="true" hidden></div>
           </div>
         </div>
-
-        <div class="case-block case-block--proxy-new">
-          <h2 class="case-heading">Проверил понятность интерфейса на Usability Testing</h2>
-          <p class="proxy-copy">Сформулировал пять UX-гипотез о понятности интерфейса и управлении защищённым соединением. Провёл сценарное Usability Testing с <strong>тремя представителями команды заказчика</strong>.</p>
-          <div class="case-outline-table-wrap proxy-table-wrap">
-            <table class="case-outline-table proxy-table" aria-label="UX-гипотезы по этапам взаимодействия с прокси">
-              <thead>
-                <tr><th scope="col">Этап</th><th scope="col">Гипотеза</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>Управление подключением</strong></td><td>Пользователь самостоятельно понимает статусы соединения, автоматическое переключение серверов и возможность ручного выбора.</td></tr>
-                <tr><td><strong>Назначение прокси</strong></td><td>Краткого описания может быть недостаточно, чтобы пользователь понял, что такое прокси и зачем он нужен.</td></tr>
-                <tr><td><strong>Выбор Local server</strong></td><td>Формулировка «Optimized for Russia» может быть неоднозначной: пользователь не понимает, где расположен сервер и в чём заключается оптимизация для России.</td></tr>
-                <tr><td><strong>Выбор Global server</strong></td><td>Пользователю может потребоваться информация о стране расположения сервера для осознанного выбора подключения.</td></tr>
-                <tr><td><strong>Полная потеря соединения</strong></td><td>Пользователь может не понимать, почему приложение перестало работать и какие действия доступны для восстановления подключения.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="case-highlight proxy-conclusion"><span class="case-conclusion-mark"><strong>Результат:</strong> участники успешно справились с основными сценариями управления подключением. Критичных проблем с пониманием статусов не выявили. Остальные гипотезы оставили для дальнейшей проверки.</span></p>
-        </div>
-
-
-        <!-- Согласованный раздел: Чаты -->
-        <div class="case-block case-block--agreed case-block--section-start" id="agreed-chats">
-          <p class="case-section__label">Чаты</p>
-          <h2 class="case-heading">Чаты — были 3-м приоритетом</h2>
-          <p class="case-agreed-copy">Помимо звонков, заказчик использовал мессенджер для обмена конфиденциальными сообщениями и документами. Ему было важно понимать, если собеседник сохраняет или распространяет содержимое переписки.</p>
-        </div>
-        <div class="case-block case-block--agreed">
-          <h2 class="case-heading">Выявил 2 сценария раскрытия содержимого переписки</h2>
-          <p class="case-agreed-copy">Разобрал действия собеседника, из-за которых конфиденциальная информация может оказаться за пределами диалога.</p>
-          <div class="case-outline-table-wrap case-agreed-table-wrap">
-            <table class="case-outline-table case-agreed-table">
-<thead>
-<tr>
-<th scope="col">Действие собеседника</th>
-<th scope="col">Потенциальный риск</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Делает скриншот</strong></td>
-<td>Сохраняет содержимое переписки в виде изображения, которое может передать посторонним.</td>
-</tr>
-<tr>
-<td><strong>Пересылает сообщение</strong></td>
-<td>Передаёт конфиденциальную информацию другому получателю без ведома отправителя.</td>
-</tr>
-</tbody>
-</table>
-          </div>
-        </div>
-        <div class="case-block case-block--agreed">
-          <h2 class="case-heading">Определил 2 подхода к контролю действий в переписке</h2>
-          <p class="case-agreed-copy">Рассмотрел 2 варианта: ограничивать возможность сохранения и распространения информации или фиксировать эти действия и сообщать о них отправителю.</p>
-          <div class="case-outline-table-wrap case-agreed-table-wrap case-agreed-table-wrap--three">
-            <table class="case-outline-table case-agreed-table">
-<thead>
-<tr>
-<th scope="col">Подход</th>
-<th scope="col">Преимущество</th>
-<th scope="col">Недостаток</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Ограничивать действия</strong></td>
-<td>Снижает возможность распространения информации через функции приложения.</td>
-<td>Не исключает копирования данных другими способами, например съёмкой экрана с другого устройства.</td>
-</tr>
-<tr>
-<td><strong>Фиксировать и информировать</strong></td>
-<td>Позволяет отправителю узнавать, что собеседник сделал скриншот или переслал сообщение.</td>
-<td>Не предотвращает само распространение информации.</td>
-</tr>
-</tbody>
-</table>
-          </div>
-          <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">Выбрал 2-й подход: не запрещать скриншоты и пересылку сообщений, а фиксировать эти события в интерфейсе. Так пользователь сохраняет привычные сценарии общения, но получает больше информации о действиях собеседника.</span></p>
-        </div>
-        <div class="case-block case-block--agreed">
-          <h2 class="case-heading">Определил 2 уровня отображения действий собеседника</h2>
-          <p class="case-agreed-copy">Нужно было решить, где пользователь должен узнавать о скриншоте или пересылке. Если показывать событие только внутри переписки, отправитель может долго не замечать его, пока не откроет нужный диалог.</p>
-          <p class="case-agreed-copy">Поэтому предусмотрел 2 уровня информирования.</p>
-          <div class="case-outline-table-wrap case-agreed-table-wrap">
-            <table class="case-outline-table case-agreed-table">
-<thead>
-<tr>
-<th scope="col">Уровень</th>
-<th scope="col">Зачем нужен</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Внутри чата</strong></td>
-<td>Системное сообщение фиксирует действие собеседника в контексте переписки.</td>
-</tr>
-<tr>
-<td><strong>В списке чатов</strong></td>
-<td>Индикатор помогает заметить событие ещё до открытия диалога.</td>
-</tr>
-</tbody>
-</table>
-          </div>
-          <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">Разделил информирование на 2 уровня: внутри переписки пользователь видит само событие, а в списке чатов — сигнал о том, что в диалоге произошло действие, требующее внимания.</span></p>
-        </div>
-        <div class="case-block case-block--agreed case-block--ux-metrics" data-ux-metrics="chats">
-          <h2 class="case-heading">Определил, как проверить заметность и понятность индикаторов</h2>
-          <div class="case-outline-table-wrap case-agreed-table-wrap case-agreed-table-wrap--three">
-            <table class="case-outline-table case-agreed-table" aria-label="UX-метрики сценария: chats">
-              <thead><tr><th scope="col">Ключевая UX-метрика</th><th scope="col">Что хотим понять</th><th scope="col">Способ проверки</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Заметность индикаторов (Detection Rate)</strong></td><td>Замечает ли пользователь событие в переписке без дополнительных подсказок.</td><td>Показываем список чатов с индикатором и фиксируем самостоятельное обнаружение.</td></tr>
-                <tr><td><strong>Понимание событий (Comprehension Rate)</strong></td><td>Различает ли пользователь скриншот и пересылку сообщения по обозначениям.</td><td>Просим объяснить значение индикаторов в списке чатов и системных сообщений внутри диалога.</td></tr>
-                <tr><td><strong>Время обнаружения (Time to Notice)</strong></td><td>Как быстро пользователь обращает внимание на новое событие.</td><td>Замеряем время от показа экрана до самостоятельного обнаружения индикатора.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="case-block case-block--agreed">
-          <h2 class="case-heading">Спроектировал индикаторы скриншотов и пересылки сообщений</h2>
-          <p class="case-agreed-copy">На основе выбранного подхода предусмотрел системные сообщения внутри чата и индикаторы на уровне списка переписок.</p>
-          <p class="case-agreed-copy">Системные сообщения должны отличаться от обычных реплик и показывать факт действия, не прерывая разговор. Индикаторы в списке чатов позволяют обратить внимание на событие без необходимости постоянно проверять каждый диалог.</p>
-          <div class="case-agreed-visual case-agreed-visual--chats-gallery" data-asset-slot="chats-mocks" aria-label="Индикаторы скриншотов и пересылки в чатах">
-            <figure class="chats-gallery__item">
-              <figcaption class="chats-gallery__caption">Индикаторы в чатах</figcaption>
-              <img
-                class="chats-gallery__image"
-                src="../assets/optimized-v425/core-chats-list-945w.webp"
-                srcset="../assets/optimized-v425/core-chats-list-480w.webp 480w, ../assets/optimized-v425/core-chats-list-945w.webp 945w"
-                sizes="(max-width: 920px) min(82vw, 400px), (max-width: 1400px) 28vw, 29vw"
-                alt="Список чатов CORE: индикаторы скриншота и пересылки сообщений рядом с диалогом"
-                width="945"
-                height="2048"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <figure class="chats-gallery__item">
-              <figcaption class="chats-gallery__caption">Скриншот сделан</figcaption>
-              <img
-                class="chats-gallery__image"
-                src="../assets/optimized-v425/core-chats-screenshot-945w.webp"
-                srcset="../assets/optimized-v425/core-chats-screenshot-480w.webp 480w, ../assets/optimized-v425/core-chats-screenshot-945w.webp 945w"
-                sizes="(max-width: 920px) min(82vw, 400px), (max-width: 1400px) 28vw, 29vw"
-                alt="Экран переписки CORE: системное уведомление о сделанном собеседником скриншоте"
-                width="945"
-                height="2048"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <figure class="chats-gallery__item">
-              <figcaption class="chats-gallery__caption">Сообщение переслано</figcaption>
-              <img
-                class="chats-gallery__image"
-                src="../assets/optimized-v425/core-chats-forward-945w.webp"
-                srcset="../assets/optimized-v425/core-chats-forward-480w.webp 480w, ../assets/optimized-v425/core-chats-forward-945w.webp 945w"
-                sizes="(max-width: 920px) min(82vw, 400px), (max-width: 1400px) 28vw, 29vw"
-                alt="Экран переписки CORE: системное уведомление о пересылке собеседником сообщения"
-                width="945"
-                height="2048"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-          </div>
         </div>
 
         <!-- Согласованный раздел: Добавление контакта -->
         <div class="case-block case-block--agreed case-block--section-start" id="agreed-contact">
-          <p class="case-section__label">Контакты</p>
-          <h2 class="case-heading">Добавление контакта — было 4-м приоритетом</h2>
-          <p class="case-agreed-copy">На брифинге выяснил, что заказчик добавляет новых собеседников примерно раз в 1–2 месяца. При этом он хотел устанавливать контакт исключительно при личной встрече, без обмена номером телефона, почтой или другими персональными данными.</p>
-          <p class="case-agreed-copy">У заказчика уже была идея использовать QR-код. Предстояло проверить, насколько этот способ соответствует требованиям приватности.</p>
-        </div>
-        <div class="case-block case-block--agreed">
-          <h2 class="case-heading">Зафиксировал 3 требования к добавлению контакта</h2>
-          <div class="case-outline-table-wrap case-agreed-table-wrap">
-            <table class="case-outline-table case-agreed-table">
-<thead>
-<tr>
-<th scope="col">Требование</th>
-<th scope="col">Почему важно</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Личная встреча</strong></td>
-<td>Заказчик хотел устанавливать связь только с людьми, с которыми встретился лично.</td>
-</tr>
-<tr>
-<td><strong>Без персональных данных</strong></td>
-<td>Подключение не должно требовать имени, номера телефона или почты.</td>
-</tr>
-<tr>
-<td><strong>Защита от повторного использования</strong></td>
-<td>Сохранённый код не должен оставаться постоянным способом подключения.</td>
-</tr>
-</tbody>
-</table>
+          <div class="contact-header case-section__header">
+            <p class="case-section__label">Проектирование / Добавление контакта</p>
+            <h2 class="case-heading">Исключил необходимость обмена персональными данными при добавлении контакта</h2>
           </div>
-        </div>
-        <div class="case-block case-block--agreed">
-          <h2 class="case-heading">Проверил 3 способа добавления контакта при личной встрече</h2>
-          <p class="case-agreed-copy">Чтобы оценить предложение заказчика, рассмотрел альтернативные способы обмена данными между устройствами, находящимися рядом.</p>
-          <div class="case-outline-table-wrap case-agreed-table-wrap case-agreed-table-wrap--three">
-            <table class="case-outline-table case-agreed-table">
-<thead>
-<tr>
-<th scope="col">Способ</th>
-<th scope="col">Преимущество</th>
-<th scope="col">Ограничение</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>QR-код</strong></td>
-<td>Понятное визуальное взаимодействие, не требует дополнительных устройств.</td>
-<td>Статичный код можно сохранить и передать другому человеку.</td>
-</tr>
-<tr>
-<td><strong>NFC</strong></td>
-<td>Позволяет инициировать взаимодействие при сближении устройств.</td>
-<td>Возможности прямого обмена между телефонами ограничены платформой.</td>
-</tr>
-<tr>
-<td><strong>Bluetooth</strong></td>
-<td>Позволяет обнаруживать устройства поблизости без камеры.</td>
-<td>Требует выбора нужного устройства и подтверждения подключения.</td>
-</tr>
-</tbody>
-</table>
-          </div>
-          <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">QR-код оказался наиболее подходящим для выбранного сценария. Однако обычный статичный QR не отвечал требованию защиты от повторного использования.</span></p>
-        </div>
-        <div class="case-block case-block--agreed">
-          <h2 class="case-heading">Предусмотрел динамический QR и взаимное подтверждение контакта</h2>
-          <p class="case-agreed-copy">Чтобы код не превращался в постоянный идентификатор пользователя, предусмотрел его обновление и ограниченный срок действия.</p>
-          <p class="case-agreed-copy">Дополнительно заложил взаимное сканирование: для завершения подключения каждый участник должен выполнить действие со своей стороны.</p>
-          <p class="case-agreed-copy">Это позволяет не ограничиваться односторонним сканированием и предусматривает подтверждение подключения обоими участниками.</p>
-        </div>
-        <div class="case-block case-block--agreed">
-          <h2 class="case-heading">Спроектировал сценарий взаимного добавления контакта</h2>
-          <p class="case-agreed-copy">Разработал пользовательский путь для 2 участников: от запуска подключения до появления нового контакта.</p>
-          <p class="case-agreed-copy">После взаимного сканирования каждый пользователь самостоятельно задаёт локальное имя собеседнику. Для этого не требуется передавать персональные данные.</p>
-        </div>
 
-        <div class="case-block case-block--agreed case-block--ux-metrics" data-ux-metrics="contacts">
-          <h2 class="case-heading">Определил критерии успешного добавления контакта</h2>
-          <div class="case-outline-table-wrap case-agreed-table-wrap case-agreed-table-wrap--three">
-            <table class="case-outline-table case-agreed-table" aria-label="UX-метрики сценария: contacts">
-              <thead><tr><th scope="col">Ключевая UX-метрика</th><th scope="col">Что хотим понять</th><th scope="col">Способ проверки</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Успешность добавления (Task Success Rate)</strong></td><td>Могут ли два человека завершить взаимное подключение без объяснений.</td><td>Даём паре участников задание добавить друг друга и фиксируем завершение сценария.</td></tr>
-                <tr><td><strong>Ошибки и подсказки (Error Rate / Assistance Rate)</strong></td><td>На каких шагах пользователи ошибаются или нуждаются в помощи.</td><td>Наблюдаем за взаимным сканированием QR-кодов и фиксируем затруднения и подсказки.</td></tr>
-                <tr><td><strong>Время выполнения (Time on Task)</strong></td><td>Сколько времени занимает путь от начала подключения до появления контакта.</td><td>Замеряем длительность выполнения сценария для обоих участников.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+          <div class="content-group">
+            <div class="semantic-block">
+              <p class="case-agreed-copy">На брифинге выяснил, что заказчик добавляет новые контакты раз в 1–2 месяца. Зафиксировал 3 требования к сценарию:</p>
+              <ul class="core-intro__value core-tracker-intro__value-list">
+                <li>Добавление контакта только при личной встрече.</li>
+                <li>Отсутствие необходимости обмениваться персональными данными.</li>
+                <li>Защита от повторного использования кода подключения.</li>
+              </ul>
+            </div>
 
-        <div class="case-block case-block--agreed case-block--prototype-showcase">
+            <div class="semantic-block">
+              <p class="case-agreed-copy">Проанализировал существующие решения в аналогичных сервисах и выделил 3 способа подключения:</p>
+              <div class="case-outline-table-wrap case-agreed-table-wrap">
+                <table class="case-outline-table case-agreed-table" aria-label="Способ: Ограничение">
+                  <thead>
+                    <tr><th scope="col">Способ</th><th scope="col">Ограничение</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>QR-код</strong></td>
+                      <td>Статичный код можно сохранить и передать третьим лицам.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>NFC</strong></td>
+                      <td>Прямой обмен данными между устройствами ограничен возможностями платформы.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Bluetooth</strong></td>
+                      <td>Требует поиска и выбора нужного устройства.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="semantic-block">
+              <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">Выбрал динамический QR-код с ограниченным сроком действия, чтобы исключить использование сохранённого кода после истечения срока его действия.</span></p>
+            </div>
+
+            <div class="semantic-block">
+              <p class="case-agreed-copy">Спроектировал сценарий взаимного добавления контакта:</p>
+              <ul class="core-intro__value core-tracker-intro__value-list">
+                <li>Оба пользователя последовательно сканируют QR-коды друг друга, подтверждая подключение.</li>
+                <li>Каждый пользователь самостоятельно задаёт локальное имя собеседника без обмена персональными данными.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="case-block case-block--agreed case-block--prototype-showcase">
           <div class="proxy-visual proxy-visual--prototype proxy-prototype-stage contact-prototype-stage" data-asset-slot="contact-prototype" aria-label="Интерактивный прототип добавления контакта через QR">
   <div class="proxy-app case-ui-device contact-app" role="group" aria-label="Contacts — QR contact addition">
     <section class="contact-app__contacts" data-contact-state="contacts" aria-label="Contacts">
@@ -766,177 +598,186 @@
   </div>
 </div>
         </div>
-        <div class="case-block case-block--agreed">
-          <h2 class="case-heading">Продумал 2 fallback-сценария при прерывании добавления контакта</h2>
-          <p class="case-agreed-copy">Разделил прерывания по ключевому моменту: успели ли пользователи установить взаимную связь через QR-коды.</p>
-          <div class="case-outline-table-wrap case-agreed-table-wrap">
-            <table class="case-outline-table case-agreed-table" aria-label="Прерывание добавления контакта: два сценария">
-              <thead>
-                <tr><th scope="col">Когда пользователь выходит</th><th scope="col">Поведение приложения</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>До установления связи</strong></td>
-                  <td>Обмен QR-кодами не завершён, поэтому контакт не создаётся. Подключение можно начать заново.</td>
-                </tr>
-                <tr>
-                  <td><strong>После установления связи, но до ввода имени</strong></td>
-                  <td>Контакт уже сохранён у обоих пользователей под системным названием «Без имени». Его можно переименовать позже, без дополнительного поп-апа.</td>
-                </tr>
-              </tbody>
-            </table>
+
+          <div class="content-group">
+            <div class="semantic-block">
+              <p class="case-agreed-copy">Дополнительно проработал fallback-сценарии: прерывание подключения, отмену и повторную попытку.</p>
+            </div>
+
+            <div class="semantic-block">
+              <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">Контакт создаётся только после успешного завершения всех обязательных этапов обоими пользователями.</span></p>
+            </div>
           </div>
-          <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">Создание контакта зависит от подтверждённого взаимного подключения, а не от ввода имени. Даже если пользователь выйдет на последнем шаге, установленная связь сохранится.</span></p>
         </div>
-        <div class="case-block case-block--agreed">
-          <h2 class="case-heading">Проверил сценарий добавления контакта на Usability Testing</h2>
-          <p class="case-agreed-copy">Провёл тестирование сценария взаимного подключения, чтобы проверить, могут ли пользователи самостоятельно добавить друг друга без предварительных объяснений.</p>
-          <p class="case-agreed-copy">Участники в целом справлялись с прохождением сценария, но обнаружилась проблема на его начальном этапе.</p>
-          <div class="case-outline-table-wrap case-agreed-table-wrap">
-            <table class="case-outline-table case-agreed-table">
-<thead>
-<tr>
-<th scope="col">Что проверял</th>
-<th scope="col">Наблюдение</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Начало подключения</strong></td>
-<td>Пользователи не всегда понимали, кто должен сканировать QR первым.</td>
-</tr>
-<tr>
-<td><strong>Взаимное сканирование</strong></td>
-<td>После начала процесса участники в целом справлялись с последовательностью действий.</td>
-</tr>
-<tr>
-<td><strong>Завершение подключения</strong></td>
-<td>Участники могли пройти сценарий до добавления контакта.</td>
-</tr>
-</tbody>
-</table>
+
+        <!-- Согласованный раздел: Чаты -->
+        <div class="case-block case-block--agreed case-block--section-start" id="agreed-chats">
+          <div class="chats-header case-section__header">
+            <p class="case-section__label">Проектирование / Чаты</p>
+            <h2 class="case-heading">Дал пользователю возможность отслеживать распространение содержимого переписки</h2>
           </div>
-          <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">Тестирование подтвердило, что сценарий взаимного подключения в целом понятен, но выявило неопределённость в распределении ролей на старте.</span></p>
-          <p class="case-agreed-copy"><strong>Проблему пока оставили открытой:</strong> интерфейс недостаточно явно объяснял, кто должен первым начать сканирование.</p>
+
+          <div class="content-group">
+            <div class="semantic-block">
+              <p class="case-agreed-copy">Изучил сценарии взаимодействия пользователей внутри чатов и выявил два способа распространения данных без ведома отправителя:</p>
+              <ul class="core-intro__value core-tracker-intro__value-list">
+                <li>Создание скриншотов переписки.</li>
+                <li>Пересылка сообщений другим пользователям.</li>
+              </ul>
+            </div>
+
+            <div class="semantic-block">
+              <p class="case-agreed-copy">Рассмотрел 2 подхода к решению проблемы:</p>
+              <div class="case-outline-table-wrap case-agreed-table-wrap">
+                <table class="case-outline-table case-agreed-table" aria-label="Подход: Ограничение">
+                  <thead>
+                    <tr><th scope="col">Подход</th><th scope="col">Ограничение</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Ограничивать действия</strong></td>
+                      <td>Не исключает копирование данных за пределами приложения.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Фиксировать действия и информировать пользователя</strong></td>
+                      <td>Не предотвращает само распространение данных.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="semantic-block">
+              <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">Выбрал второй подход: сохранить привычные сценарии коммуникации, но информировать пользователя о действиях собеседника, влияющих на конфиденциальность переписки.</span></p>
+            </div>
+
+            <div class="semantic-block">
+              <p class="case-agreed-copy">Чтобы пользователь мог своевременно заметить такие действия, спроектировал 2 уровня информирования:</p>
+              <div class="case-outline-table-wrap case-agreed-table-wrap">
+                <table class="case-outline-table case-agreed-table" aria-label="Уровень: Описание">
+                  <thead>
+                    <tr><th scope="col">Уровень</th><th scope="col">Описание</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Внутри чата</strong></td>
+                      <td>Системные сообщения о скриншотах и пересылке, визуально отличающиеся от обычных сообщений.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>В списке чатов</strong></td>
+                      <td>Индикаторы событий, позволяющие заметить действия собеседника без открытия диалога.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-agreed-visual case-agreed-visual--chats-gallery" data-asset-slot="chats-mocks" aria-label="Индикаторы скриншотов и пересылки в чатах">
+            <figure class="chats-gallery__item">
+              <figcaption class="chats-gallery__caption">Индикаторы в чатах</figcaption>
+              <img
+                class="chats-gallery__image"
+                src="../assets/optimized-v425/core-chats-list-945w.webp"
+                srcset="../assets/optimized-v425/core-chats-list-480w.webp 480w, ../assets/optimized-v425/core-chats-list-945w.webp 945w"
+                sizes="(max-width: 920px) min(82vw, 400px), (max-width: 1400px) 28vw, 29vw"
+                alt="Список чатов CORE: индикаторы скриншота и пересылки сообщений рядом с диалогом"
+                width="945"
+                height="2048"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="chats-gallery__item">
+              <figcaption class="chats-gallery__caption">Скриншот сделан</figcaption>
+              <img
+                class="chats-gallery__image"
+                src="../assets/optimized-v425/core-chats-screenshot-945w.webp"
+                srcset="../assets/optimized-v425/core-chats-screenshot-480w.webp 480w, ../assets/optimized-v425/core-chats-screenshot-945w.webp 945w"
+                sizes="(max-width: 920px) min(82vw, 400px), (max-width: 1400px) 28vw, 29vw"
+                alt="Экран переписки CORE: системное уведомление о сделанном собеседником скриншоте"
+                width="945"
+                height="2048"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="chats-gallery__item">
+              <figcaption class="chats-gallery__caption">Сообщение переслано</figcaption>
+              <img
+                class="chats-gallery__image"
+                src="../assets/optimized-v425/core-chats-forward-945w.webp"
+                srcset="../assets/optimized-v425/core-chats-forward-480w.webp 480w, ../assets/optimized-v425/core-chats-forward-945w.webp 945w"
+                sizes="(max-width: 920px) min(82vw, 400px), (max-width: 1400px) 28vw, 29vw"
+                alt="Экран переписки CORE: системное уведомление о пересылке собеседником сообщения"
+                width="945"
+                height="2048"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
         </div>
 
         <!-- Согласованный раздел: Уведомления -->
         <div class="case-block case-block--agreed case-block--section-start" id="agreed-notifications">
-          <p class="case-section__label">Уведомления</p>
-          <h2 class="case-heading">Уведомления — были 5-м приоритетом</h2>
-          <p class="case-agreed-copy">Даже если переписка защищена внутри мессенджера, системные уведомления могут раскрывать конфиденциальную информацию на заблокированном экране устройства.</p>
-          <p class="case-agreed-copy">Поэтому нужно было дать заказчику возможность самостоятельно управлять тем, какие данные отображаются в уведомлениях.</p>
-        </div>
-        <div class="case-block case-block--agreed">
-          <h2 class="case-heading">Выделил 2 типа данных, которые могут раскрывать уведомления</h2>
-          <p class="case-agreed-copy">Разобрал, какая именно информация может стать доступна постороннему человеку без открытия приложения.</p>
-          <div class="case-outline-table-wrap case-agreed-table-wrap">
-            <table class="case-outline-table case-agreed-table">
-<thead>
-<tr>
-<th scope="col">Что отображается</th>
-<th scope="col">Потенциальный риск</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Имя собеседника</strong></td>
-<td>Посторонний может узнать, с кем общается пользователь.</td>
-</tr>
-<tr>
-<td><strong>Содержание сообщения</strong></td>
-<td>Посторонний может прочитать часть конфиденциальной переписки.</td>
-</tr>
-</tbody>
-</table>
+          <div class="notifications-header case-section__header">
+            <p class="case-section__label">Проектирование / Уведомления</p>
+            <h2 class="case-heading">Предусмотрел защиту содержимого переписки от раскрытия через системные уведомления</h2>
           </div>
-        </div>
-        <div class="case-block case-block--agreed">
-          <h2 class="case-heading">Предусмотрел независимое управление именем и содержимым уведомлений</h2>
-          <p class="case-agreed-copy">Изучил возможности системных уведомлений iOS и предусмотрел отдельное управление отображением имени собеседника и текста сообщения.</p>
-          <p class="case-agreed-copy">Это позволило не ограничивать пользователя единственным режимом приватности, а дать ему возможность самостоятельно выбирать, какую информацию скрывать.</p>
-          <div class="case-outline-table-wrap case-agreed-table-wrap">
-            <table class="case-outline-table case-agreed-table">
-<thead>
-<tr>
-<th scope="col">Настройка</th>
-<th scope="col">Что отображается</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Имя и текст открыты</strong></td>
-<td>Имя собеседника и содержание сообщения.</td>
-</tr>
-<tr>
-<td><strong>Имя скрыто</strong></td>
-<td>Только содержание сообщения.</td>
-</tr>
-<tr>
-<td><strong>Текст скрыт</strong></td>
-<td>Имя собеседника без содержания сообщения.</td>
-</tr>
-<tr>
-<td><strong>Имя и текст скрыты</strong></td>
-<td>Нейтральное уведомление без данных о собеседнике и переписке.</td>
-</tr>
-</tbody>
-</table>
-          </div>
-          <p class="case-agreed-copy">Дополнительно предусмотрел возможность полностью отключить уведомления.</p>
-        </div>
-        <div class="case-block case-block--agreed">
-          <h2 class="case-heading">Ограничил настройки приватности уровнем всех чатов</h2>
-          <p class="case-agreed-copy">В MVP управление приватностью уведомлений предусмотрел сразу для всех переписок.</p>
-          <p class="case-agreed-copy">Так пользователь мог задать единые правила, не настраивая каждый диалог отдельно.</p>
-          <p class="case-agreed-copy">Возможность индивидуально управлять уведомлениями для конкретных собеседников оставили для дальнейшего развития продукта.</p>
-        </div>
-        <div class="case-block case-block--agreed">
-          <h2 class="case-heading">Определил 2 подхода к отображению результата настроек</h2>
-          <p class="case-agreed-copy">При проектировании обнаружил проблему: по одним только переключателям пользователь не всегда может представить, как будет выглядеть уведомление после скрытия имени или содержания сообщения.</p>
-          <p class="case-agreed-copy">Поэтому рассмотрел 2 варианта отображения настроек.</p>
-          <div class="case-outline-table-wrap case-agreed-table-wrap case-agreed-table-wrap--three">
-            <table class="case-outline-table case-agreed-table">
-<thead>
-<tr>
-<th scope="col">Подход</th>
-<th scope="col">Преимущество</th>
-<th scope="col">Недостаток</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Только переключатели</strong></td>
-<td>Простой и компактный интерфейс.</td>
-<td>Пользователь не видит результат и должен самостоятельно представлять, как изменится уведомление.</td>
-</tr>
-<tr>
-<td><strong>Переключатели с Live Preview</strong></td>
-<td>Пользователь сразу видит итоговый вид уведомления.</td>
-<td>Требует дополнительного места на экране и синхронизации предпросмотра с настройками.</td>
-</tr>
-</tbody>
-</table>
-          </div>
-          <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">Выбрал Live Preview: разместил рядом с настройками пример системного уведомления, который изменяется при переключении параметров.</span></p>
-          <p class="case-agreed-copy">Добавил плавную анимацию изменения состояния, чтобы пользователь замечал, какой именно элемент уведомления был скрыт или появился.</p>
-          <p class="case-agreed-copy">Так можно сразу увидеть разницу между уведомлением без имени собеседника, без текста сообщения и без обоих элементов.</p>
-        </div>
 
-        <div class="case-block case-block--agreed case-block--ux-metrics" data-ux-metrics="notifications">
-          <h2 class="case-heading">Определил, как проверить понятность настроек приватности</h2>
-          <div class="case-outline-table-wrap case-agreed-table-wrap case-agreed-table-wrap--three">
-            <table class="case-outline-table case-agreed-table" aria-label="UX-метрики сценария: notifications">
-              <thead><tr><th scope="col">Ключевая UX-метрика</th><th scope="col">Что хотим понять</th><th scope="col">Способ проверки</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Успешность настройки (Task Success Rate)</strong></td><td>Может ли пользователь самостоятельно скрыть имя, текст сообщения или оба элемента.</td><td>Предлагаем несколько задач на настройку приватности и фиксируем успешность выполнения.</td></tr>
-                <tr><td><strong>Понимание результата (Comprehension Rate)</strong></td><td>Верно ли пользователь представляет, что увидит посторонний на заблокированном экране.</td><td>После изменения настроек просим объяснить итоговый вид уведомления с помощью Live Preview.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+          <div class="content-group">
+            <div class="semantic-block">
+              <p class="case-agreed-copy">Проанализировал содержимое системных уведомлений и выделил 2 типа данных, которые могут стать доступны посторонним:</p>
+              <ul class="core-intro__value core-tracker-intro__value-list">
+                <li>Имя собеседника.</li>
+                <li>Содержание сообщения.</li>
+              </ul>
+            </div>
 
-        <div class="case-block case-block--agreed case-block--prototype-showcase">
+            <div class="semantic-block">
+              <p class="case-agreed-copy">Изучил возможности системных уведомлений iOS и спроектировал независимое управление отображением имени и текста сообщения. Предусмотрел 4 состояния уведомлений:</p>
+              <ul class="core-intro__value core-tracker-intro__value-list">
+                <li>Имя и текст открыты.</li>
+                <li>Имя скрыто.</li>
+                <li>Текст скрыт.</li>
+                <li>Имя и текст скрыты.</li>
+              </ul>
+              <p class="case-agreed-copy">Дополнительно предусмотрел возможность полностью отключить уведомления.</p>
+            </div>
+
+            <div class="semantic-block">
+              <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">На текущем этапе предусмотрел единые настройки для всех чатов. Индивидуальные настройки для отдельных контактов оставили для дальнейшего развития продукта.</span></p>
+            </div>
+
+            <div class="semantic-block">
+              <p class="case-agreed-copy">При проектировании выявил дополнительную проблему: пользователь не мог заранее увидеть, как изменится содержимое уведомления после применения настроек.</p>
+              <p class="case-agreed-copy">Рассмотрел 2 подхода:</p>
+              <div class="case-outline-table-wrap case-agreed-table-wrap">
+                <table class="case-outline-table case-agreed-table" aria-label="Подход: Ограничение">
+                  <thead>
+                    <tr><th scope="col">Подход</th><th scope="col">Ограничение</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Только переключатели</strong></td>
+                      <td>Пользователю приходится самостоятельно представлять результат настроек.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Переключатели с Live Preview</strong></td>
+                      <td>Требует дополнительного пространства в интерфейсе.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="semantic-block">
+              <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">Выбрал Live Preview с анимированным изменением состояния уведомления, чтобы пользователь сразу видел результат своих настроек.</span></p>
+            </div>
+          </div>
+
+          <div class="case-block case-block--agreed case-block--prototype-showcase">
           <div class="proxy-visual proxy-visual--prototype proxy-prototype-stage notification-prototype-stage" data-asset-slot="notifications-live-preview" aria-label="Анимированный интерактивный прототип настроек уведомлений CORE">
   <div class="proxy-app case-ui-device notification-app" role="group" aria-label="Notifications, interactive preview">
     <div class="proxy-app__top-blur" aria-hidden="true"></div>
@@ -968,36 +809,70 @@
   </div>
 </div>
         </div>
-
-        <div class="case-block case-block--onboarding case-block--section-start" id="onboarding">
-          <p class="case-section__label">Онбординг</p>
-          <h2 class="case-heading">Как я не отговорил клиента от онбординга</h2>
-
-          <div class="case-onboarding-story">
-            <p>
-              Я изначально не хотел добавлять онбординг в MVP. Основной сценарий начинался с личной встречи: один человек предлагает продолжить общение в приложении, второй устанавливает его и сразу подключается. В такой ситуации новый пользователь скорее захочет быстрее добавить контакт, чем читать несколько вводных экранов.
-            </p>
-            <p class="case-highlight">
-              <span class="case-conclusion-mark">Я собрал структуру, отталкиваясь от того, что пользователю нужно понять о продукте при первом знакомстве. Выделил три зоны: сначала — что здесь есть чаты и звонки; затем — чем приложение отличается от обычного мессенджера; в конце — как защита работает в основных сценариях.</span>
-            </p>
-          </div>
         </div>
 
-        <div class="case-block case-block--agreed case-block--ux-metrics" data-ux-metrics="onboarding">
-          <h2 class="case-heading">Определил, как оценить влияние онбординга на первый пользовательский сценарий</h2>
-          <div class="case-outline-table-wrap case-agreed-table-wrap case-agreed-table-wrap--three">
-            <table class="case-outline-table case-agreed-table" aria-label="UX-метрики сценария: onboarding">
-              <thead><tr><th scope="col">Ключевая UX-метрика</th><th scope="col">Что хотим понять</th><th scope="col">Способ проверки</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Время до первого действия (Time to First Action)</strong></td><td>Помогает ли онбординг быстрее перейти к добавлению первого контакта.</td><td>Сравниваем время от открытия приложения до начала добавления контакта в прототипах с онбордингом и без него.</td></tr>
-                <tr><td><strong>Успешность первого добавления (Task Success Rate)</strong></td><td>Может ли новый пользователь завершить первый сценарий подключения.</td><td>Сравниваем успешность добавления контакта в двух вариантах прототипа.</td></tr>
-                <tr><td><strong>Активация после запуска (Activation Rate)</strong></td><td>Какая доля новых пользователей дошла до первого добавленного контакта.</td><td>После запуска анализируем воронку «первое открытие → первый добавленный контакт».</td></tr>
-              </tbody>
-            </table>
+        <!-- Согласованный раздел: Онбординг -->
+        <div class="case-block case-block--onboarding case-block--agreed case-block--section-start" id="onboarding">
+          <div class="onboarding-header case-section__header">
+            <p class="case-section__label">Проектирование / Онбординг</p>
+            <h2 class="case-heading">Заложил основу доверия партнёров заказчика к мессенджеру через онбординг</h2>
           </div>
-        </div>
 
-        <div class="case-block case-block--onboarding case-block--prototype-showcase">
+          <div class="content-group">
+            <div class="semantic-block">
+              <p class="case-agreed-copy">Прежде чем приступать к проектированию, решил оценить востребованность онбординга. Для этого выделил 2 сценария первого знакомства с продуктом:</p>
+              <div class="case-outline-table-wrap case-agreed-table-wrap case-agreed-table-wrap--three onboarding-table-wrap">
+                <table class="case-outline-table case-agreed-table onboarding-table" aria-label="Сценарий: необходимость: причина">
+                  <colgroup>
+                    <col style="width: 24%">
+                    <col style="width: 18%">
+                    <col style="width: 58%">
+                  </colgroup>
+                  <thead>
+                    <tr><th scope="col">Сценарий</th><th scope="col">Необходимость</th><th scope="col">Причина</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>При личной встрече</strong></td>
+                      <td class="onboarding-table__status">
+                        <span class="onboarding-status onboarding-status--no" role="img" aria-label="Не требуется"></span>
+                      </td>
+                      <td>Собеседник ожидает подключения, времени на изучение продукта нет.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>По удалённой рекомендации заказчика</strong></td>
+                      <td class="onboarding-table__status">
+                        <svg class="onboarding-status onboarding-status--yes" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Необходим" focusable="false">
+                          <path d="M5 12.5L10 17.5L19 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                      </td>
+                      <td>Приглашённому пользователю необходимо самостоятельно разобраться в назначении и преимуществах продукта.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="semantic-block">
+              <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">Анализ показал, что онбординг востребован лишь небольшой частью аудитории.</span></p>
+            </div>
+
+            <div class="semantic-block">
+              <p class="case-agreed-copy">Тем не менее заказчик хотел обеспечить полноценное знакомство с продуктом и для этой категории пользователей.</p>
+              <p class="case-agreed-copy">Для этого в онбординге необходимо было:</p>
+              <ul class="core-intro__value core-tracker-intro__value-list">
+                <li>Объяснить, что представляет собой мессенджер и почему ему можно доверять.</li>
+                <li>Раскрыть его ценность для пользователя на фоне других мессенджеров.</li>
+                <li>Показать, как устроен мессенджер и каким образом он защищает данные пользователя.</li>
+              </ul>
+            </div>
+
+            <div class="semantic-block">
+              <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">Разделил онбординг на 3 смысловых блока, последовательно раскрывающих каждый из этих аспектов.</span></p>
+            </div>
+          </div>
+
+          <div class="case-block case-block--onboarding case-block--prototype-showcase">
           <div class="case-scenario-gallery" aria-label="Онбординг приложения CORE">
               <div class="case-scenario-gallery__item case-scenario-gallery__item--animated case-scenario-gallery__item--onboarding">
                 <img
@@ -1063,6 +938,8 @@
               />
             </div>
         </div>
+        </div>
+
         <!-- TEMPORARILY HIDDEN: Call scenario; restore by removing the surrounding template. -->
         <template id="core-hidden-call-scenario">
         <!-- Согласованный раздел: Звонок -->
@@ -1246,161 +1123,65 @@
 
       <section class="case-section" id="branding" data-case-section data-nav-anchor="branding">
         <div class="case-block case-block--section-start">
-          <p class="case-section__label">Брендинг</p>
-          <h2 class="case-heading">Построил дизайн-систему всего приложения</h2>
-          <p class="case-lead case-lead--wide">
-            До меня над дизайном приложения работала другая команда, но результат не устроил клиента: мессенджер получился слишком похожим на Telegram и WhatsApp. Клиент хотел, чтобы у продукта был собственный визуальный характер. Поэтому работу над дизайн-системой я начал с пяти ограничений, которые определили дальнейшее направление.
-          </p>
-        </div>
-
-        <div class="case-block">
-          <h2 class="case-heading">Получил 5 ограничений от клиента</h2>
-          <p class="case-lead case-lead--wide">
-            До работы с цветом, типографикой и графикой зафиксировали пять ограничений для визуального языка.
-          </p>
-
-          <div class="case-table-wrap">
-            <table class="case-table case-table--two">
-              <thead>
-                <tr>
-                  <th>Что задал клиент</th>
-                  <th>Что это значит для дизайна</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Military</td>
-                  <td>Взять собранность и тактический характер направления, не превращая интерфейс в буквальную военную стилизацию.</td>
-                </tr>
-                <tr>
-                  <td>Не второй Telegram</td>
-                  <td>Не повторять визуальный язык привычных мессенджеров — продукту нужен собственный характер.</td>
-                </tr>
-                <tr>
-                  <td>Партнёры в других странах</td>
-                  <td>В дальнейшем продукт станет мультиязычным — типографика должна поддерживать разные языки и письменности.</td>
-                </tr>
-                <tr>
-                  <td>iOS и Android</td>
-                  <td>Типографика и визуальная система должны одинаково уверенно работать на обеих платформах.</td>
-                </tr>
-                <tr>
-                  <td>Графика и иллюстрации</td>
-                  <td>Клиент хотел видеть в приложении графику и иллюстрации — их визуальный стиль и способ реализации предстояло определить.</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="branding-header case-section__header">
+            <p class="case-section__label">Брендинг</p>
+            <h2 class="case-heading">Привёл визуальный язык мессенджера в соответствие с ожиданиями заказчика</h2>
           </div>
 
-          <p class="case-highlight">
-            <span class="case-conclusion-mark">Military должно считываться через тон и детали, а продукт — иметь собственный характер.</span>
-          </p>
-        </div>
+          <div class="content-group">
+            <div class="semantic-block">
+              <p class="case-lead">Перед разработкой визуального языка продукта зафиксировали 4 требования заказчика:</p>
+              <div class="case-table-wrap">
+                <table class="case-table case-table--two" aria-label="Требование: что это значит для дизайна">
+                  <thead>
+                    <tr><th>Требование</th><th>Что это значит для дизайна</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Military</strong></td><td>Передать характер стилистики без буквальной военной атрибутики.</td></tr>
+                    <tr><td><strong>Не второй Telegram</strong></td><td>Сформировать собственный визуальный язык продукта.</td></tr>
+                    <tr><td><strong>Международная аудитория</strong></td><td>Предусмотреть поддержку разных языков и письменностей.</td></tr>
+                    <tr><td><strong>iOS и Android</strong></td><td>Обеспечить визуальную целостность продукта на обеих платформах.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
 
-        <div class="case-block">
-          <h2 class="case-heading">Разложил направление Military на визуальные принципы</h2>
+            <div class="semantic-block">
+              <p class="case-lead">Чтобы адаптировать military-стилистику к интерфейсу мессенджера, выделил 4 характерных для неё визуальных признака:</p>
+              <div class="case-table-wrap">
+                <table class="case-table case-table--two" aria-label="Признак: визуальное решение">
+                  <thead>
+                    <tr><th>Признак</th><th>Визуальное решение</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Тёмная палитра</strong></td><td>Графит, хаки, оливковые и песочные оттенки, приглушённые акценты.</td></tr>
+                    <tr><td><strong>Тактическая графика</strong></td><td>Сетки, координаты, схемы, маркеры и технические линии.</td></tr>
+                    <tr><td><strong>Собранная композиция</strong></td><td>Структурированность и ощущение контроля.</td></tr>
+                    <tr><td><strong>Геометричные иконки</strong></td><td>Простые формы, углы и контуры.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
 
-          <div class="case-table-wrap">
-            <table class="case-table case-table--two">
-              <thead>
-                <tr>
-                  <th>Признак</th>
-                  <th>Что можно взять в продукт</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Тёмная палитра</td>
-                  <td>Графит, хаки, оливковый, песочный, приглушённые акценты</td>
-                </tr>
-                <tr>
-                  <td>Тактическая графика</td>
-                  <td>Сетки, координаты, схемы, маркеры, технические линии</td>
-                </tr>
-                <tr>
-                  <td>Собранная композиция</td>
-                  <td>Больше структуры и контроля</td>
-                </tr>
-                <tr>
-                  <td>Жёсткая иконка</td>
-                  <td>Простые формы, углы, контур, без мягкой дружелюбности</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+            <div class="semantic-block">
+              <p class="case-highlight"><span class="case-conclusion-mark">Использовал military как основу визуального языка продукта, отказавшись от буквальной военной стилизации.</span></p>
+            </div>
 
-          <p class="case-highlight">
-            <span class="case-conclusion-mark">Military стало не декором, а направлением для визуального кода — тёмного, точного и собранного.</span>
-          </p>
-        </div>
+            <div class="semantic-block">
+              <p class="case-lead">Для придания интерфейсу технологичного характера решил использовать анимированную графику. При выборе графического языка учитывал 3 ограничения:</p>
+              <ul class="core-intro__value core-tracker-intro__value-list">
+                <li>Небольшой вес графических материалов.</li>
+                <li>Возможность реализации анимаций средствами кода.</li>
+                <li>Соответствие military-стилистике продукта.</li>
+              </ul>
+            </div>
 
-        <div class="case-block">
-          <h2 class="case-heading">Проработал графику внутри military-кода</h2>
-
-          <div class="case-table-wrap">
-            <table class="case-table case-table--two">
-              <thead>
-                <tr>
-                  <th>Ограничение</th>
-                  <th>Что это значит для графики</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Мобильное приложение</td>
-                  <td>Графика должна мало весить</td>
-                </tr>
-                <tr>
-                  <td>Анимация</td>
-                  <td>Должна хорошо работать в движении и собираться средствами кода</td>
-                </tr>
-                <tr>
-                  <td>Military-направление</td>
-                  <td>Нужен технический, системный характер</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p class="case-highlight">
-            <span class="case-conclusion-mark">Одним из подходящих направлений стала символьная графика — знакомая по визуальному языку «Матрицы» и Ghost in the Shell. Она понравилась клиенту.</span>
-          </p>
-
-          <div
-            class="case-branding-graphics-placeholder"
-            aria-label="Две анимированные символьные иллюстрации"
-            hidden
-          >
-            <video
-              class="case-branding-graphics-video"
-              autoplay
-              loop
-              muted
-              playsinline
-              preload="auto"
-              tabindex="-1"
-              disablepictureinpicture
-              aria-hidden="true"
-            >
-              <source src="../assets/core-symbolic-head-v154.mp4" type="video/mp4" />
-            </video>
-            <video
-              class="case-branding-graphics-video"
-              autoplay
-              loop
-              muted
-              playsinline
-              preload="auto"
-              tabindex="-1"
-              disablepictureinpicture
-              aria-hidden="true"
-            >
-              <source src="../assets/core-symbolic-planet-v154.mp4" type="video/mp4" />
-            </video>
+            <div class="semantic-block">
+              <p class="case-highlight"><span class="case-conclusion-mark">Этим требованиям соответствовала символьная графика, знакомая по визуальному языку «Матрицы» и Ghost in the Shell. Направление согласовали с заказчиком.</span></p>
+            </div>
           </div>
         </div>
-
-        </section>
+      </section>
 
 
     </div>
@@ -1415,13 +1196,13 @@
             Сценарии <span class="core-nav__chevron" aria-hidden="true"></span>
           </button>
           <ul class="core-nav__submenu" id="core-nav-scenario-links" aria-label="Сценарии" hidden>
-            <li><a class="core-nav__link core-nav__sublink" href="#proxy" data-nav-key="proxy">Соединение</a></li>
+            <li><a class="core-nav__link core-nav__sublink" href="#proxy" data-nav-key="proxy">Прокси</a></li>
             <!-- TEMPORARILY HIDDEN: Calls anchor link -->
             <template id="core-hidden-call-nav-link">
             <li><a class="core-nav__link core-nav__sublink" href="#agreed-call" data-nav-key="agreed-call">Звонки</a></li>
             </template>
-            <li><a class="core-nav__link core-nav__sublink" href="#agreed-chats" data-nav-key="agreed-chats">Чаты</a></li>
             <li><a class="core-nav__link core-nav__sublink" href="#agreed-contact" data-nav-key="agreed-contact">Контакты</a></li>
+            <li><a class="core-nav__link core-nav__sublink" href="#agreed-chats" data-nav-key="agreed-chats">Чаты</a></li>
             <li><a class="core-nav__link core-nav__sublink" href="#agreed-notifications" data-nav-key="agreed-notifications">Уведомления</a></li>
             <li><a class="core-nav__link core-nav__sublink" href="#onboarding" data-nav-key="onboarding">Онбординг</a></li>
           </ul>
@@ -1445,7 +1226,7 @@
         const scenarioToggle = nav.querySelector(".core-nav__toggle");
         const scenarioContainer = nav.querySelector(".core-nav__scenarios");
         const scenarioSubmenu = nav.querySelector(".core-nav__submenu");
-        const scenarioKeys = new Set(["proxy", "agreed-chats", "agreed-contact", "agreed-notifications", "onboarding"]);
+        const scenarioKeys = new Set(["proxy", "agreed-contact", "agreed-chats", "agreed-notifications", "onboarding"]);
         const setScenarioMenuOpen = (open) => {
           scenarioSubmenu.hidden = !open;
           scenarioToggle.setAttribute("aria-expanded", String(open));

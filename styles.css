@@ -30,6 +30,31 @@
   --title-size: 2.786667rem;
   --text-size: 1rem;
   --page-space: 1.333333rem;
+  --image-frame-bg: #f4f4f4;
+  --image-frame-padding: clamp(24px, 3.2rem, 60px);
+  --image-frame-row-gap: var(--case-space-48);
+  --image-frame-column-gap: 40px;
+  --image-frame-caption-gap: var(--case-space-24);
+
+  /* Case vertical rhythm — single source of truth.
+     Base scale: 4 / 16 / 24 / 32 / 48 / 120.
+     24 is the approved descriptor-to-heading gap and caption spacing,
+     not a general content gap. */
+  --case-space-4: 4px;
+  --case-space-16: 16px;
+  --case-space-24: 24px;
+  --case-space-32: 32px;
+  --case-space-48: 48px;
+  --case-space-120: 120px;
+
+  /* Semantic aliases used by the shared case layout primitives. */
+  --case-gap-list: var(--case-space-4);
+  --case-gap-content: var(--case-space-16);
+  --case-gap-label: var(--case-space-24);
+  --case-gap-block: var(--case-space-32);
+  --case-gap-heading: var(--case-space-48);
+  --case-gap-section: var(--case-space-120);
+  --case-padding-body: var(--case-space-120);
 }
 
 * {
@@ -561,11 +586,6 @@ a:focus-visible {
   width: 50%;
 }
 
-.case-table--three th,
-.case-table--three td {
-  width: 33.333%;
-}
-
 .media-grid {
   display: grid;
   width: 100%;
@@ -771,40 +791,6 @@ a:focus-visible {
   height: auto;
   justify-self: center;
 }
-.case-proxy-status-placeholder {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 229px));
-  justify-content: center;
-  gap: 75px;
-  width: auto;
-  margin-top: 32px;
-  margin-left: calc(0px - var(--page-space));
-  margin-right: calc(0px - var(--page-space));
-  padding: 144px clamp(48px, 10vw, 192px);
-  background: #ffffff;
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-.case-proxy-status-placeholder__item {
-  width: 100%;
-  max-width: 229px;
-  aspect-ratio: 1170 / 2532;
-  justify-self: center;
-  background: #ffffff;
-  border: 1px solid #ededed;
-  box-sizing: border-box;
-}
-
-.case-proxy-flow-placeholder {
-  width: auto;
-  height: 620px;
-  margin-top: 32px;
-  margin-left: calc(0px - var(--page-space));
-  margin-right: calc(0px - var(--page-space));
-  background: #ffffff;
-  box-sizing: border-box;
-}
 
 /* Editorial grid for Discovery, MVP and Scenarios only */
 .core-page .case-section:is(#discovery, #mvp, #scenarios, #branding) .case-section__label,
@@ -828,8 +814,7 @@ a:focus-visible {
   margin-right: auto;
 }
 
-.core-page .case-section:is(#discovery, #mvp, #scenarios, #branding) .case-table--two,
-.core-page .case-section:is(#discovery, #mvp, #scenarios, #branding) .case-table--three {
+.core-page .case-section:is(#discovery, #mvp, #scenarios, #branding) .case-table--two{
   width: 100%;
   max-width: 720px;
   margin-left: auto;
@@ -921,7 +906,7 @@ a:focus-visible {
   margin-top: calc(8rem + 1.306667rem);
 }
 
-/* v77: cover meta, larger case headings, first-block numbered list */
+/* v77: cover meta and larger case headings */
 .core-intro__meta {
   display: flex;
   align-items: baseline;
@@ -934,55 +919,6 @@ a:focus-visible {
 
 .case-body .case-heading {
   font-size: 2.7rem;
-}
-
-.core-page .case-section:is(#discovery, #mvp, #scenarios) .case-numbered-list {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin: 20px auto 0;
-  padding: 0;
-  list-style: none;
-}
-
-.case-numbered-list__item {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  gap: 16px;
-  align-items: start;
-  padding: 20px 0;
-  border-top: 1px solid #e4e4e4;
-}
-
-.case-numbered-list__item:last-child {
-  border-bottom: 1px solid #e4e4e4;
-}
-
-.case-numbered-list__number {
-  display: grid;
-  width: 28px;
-  height: 28px;
-  place-items: center;
-  border-radius: 50%;
-  background: #111111;
-  color: #ffffff;
-  font-size: 0.8rem;
-  line-height: 1;
-}
-
-.case-numbered-list__title,
-.case-numbered-list__text {
-  margin: 0;
-  font-size: var(--text-size);
-  line-height: 1.4;
-}
-
-.case-numbered-list__title {
-  font-weight: 600;
-}
-
-.case-numbered-list__text {
-  margin-top: 4px;
-  font-weight: 400;
 }
 
 .core-page #discovery .case-article-list {
@@ -1032,9 +968,6 @@ a:focus-visible {
   line-height: 1.5;
 }
 
-.core-page .case-section:is(#discovery, #mvp) .case-article-copy p + p {
-  margin-top: 16px;
-}
 
 /* v83: compact rhythm inside sections, separators only between sections */
 .core-page .case-section:is(#discovery, #mvp, #scenarios, #branding) > .case-block + .case-block {
@@ -1201,9 +1134,7 @@ a:focus-visible {
 }
 
 /* v90: all Discovery outline tables follow the 720px editorial grid */
-.core-page #discovery .case-outline-table-wrap,
-.core-page #discovery .case-outline-table__intro,
-.core-page #discovery .case-outline-table__conclusion {
+.core-page #discovery .case-outline-table-wrap{
   width: min(100%, 720px);
   max-width: 720px;
   margin-left: auto;
@@ -1232,8 +1163,7 @@ a:focus-visible {
 }
 
 /* v94: conclusions are highlighted again */
-.core-page .case-section:is(#discovery, #mvp) .case-outline-table__conclusion,
-.core-page .case-section:is(#discovery, #mvp) .case-highlight {
+.core-page .case-section:is(#discovery, #mvp) .case-highlight{
   background: #fffdd8;
 }
 
@@ -1244,21 +1174,11 @@ a:focus-visible {
 }
 
 /* v96: filled Discovery tables with gray descriptor headers and inner dividers */
-.core-page #discovery .case-outline-table-wrap,
-.core-page #discovery .case-outline-table__intro,
-.core-page #discovery .case-outline-table__conclusion {
+.core-page #discovery .case-outline-table-wrap{
   width: min(100%, 720px);
   max-width: 720px;
   margin-left: auto;
   margin-right: auto;
-}
-
-.core-page #discovery .case-outline-table__intro {
-  margin-top: 48px;
-  font-size: var(--text-size);
-  font-weight: 400;
-  line-height: 1.5;
-  color: #111111;
 }
 
 .core-page #discovery .case-outline-table-wrap {
@@ -1321,15 +1241,6 @@ a:focus-visible {
   width: 55%;
 }
 
-.core-page #discovery .case-outline-table__conclusion {
-  margin-top: 22px;
-  padding: 14px 16px;
-  font-size: var(--text-size);
-  font-weight: 400;
-  line-height: 1.5;
-  color: #111111;
-}
-
 /* v97: scenarios spacing aligned with Discovery */
 .core-page #scenarios > .case-block + .case-block {
   margin-top: 5.76rem;
@@ -1341,9 +1252,7 @@ a:focus-visible {
   margin-top: 48px;
 }
 
-.core-page #scenarios .case-scenario-gallery,
-.core-page #scenarios .case-proxy-status-placeholder,
-.core-page #scenarios .case-proxy-flow-placeholder {
+.core-page #scenarios .case-scenario-gallery{
   margin-top: 22px;
 }
 
@@ -1365,23 +1274,8 @@ a:focus-visible {
   margin-top: 0;
 }
 
-.core-page #scenarios .case-proxy-status-placeholder,
-.core-page #scenarios .case-proxy-flow-placeholder,
-.core-page #scenarios .case-notification-placeholder {
-  margin-top: 22px;
-}
-
 .core-page #scenarios .case-subblock + .case-subblock {
   margin-top: 48px;
-}
-
-.core-page #scenarios .case-notification-placeholder {
-  width: auto;
-  aspect-ratio: 16 / 9;
-  margin-left: calc(0px - var(--page-space));
-  margin-right: calc(0px - var(--page-space));
-  background: #ffffff;
-  box-sizing: border-box;
 }
 
 /* v99: tighter heading rhythm, compact conclusions, horizontal-only table rules */
@@ -1393,8 +1287,7 @@ a:focus-visible {
 }
 
 /* Keep the paragraph as the 720px layout carrier, but paint only the text fragments */
-.core-page .case-section:is(#discovery, #mvp) .case-outline-table__conclusion,
-.core-page .case-section:is(#discovery, #mvp) .case-highlight {
+.core-page .case-section:is(#discovery, #mvp) .case-highlight{
   background: transparent;
   padding: 0;
 }
@@ -1431,9 +1324,8 @@ a:focus-visible {
 /* v100: one vertical rhythm across the case narrative */
 
 /* Yellow conclusion lines touch each other with no visible gap */
-.core-page .case-section:is(#discovery, #mvp) .case-outline-table__conclusion,
 .core-page .case-section:is(#discovery, #mvp) .case-highlight,
-.core-page .case-section:is(#discovery, #mvp) .case-conclusion-mark {
+.core-page .case-section:is(#discovery, #mvp) .case-conclusion-mark{
   line-height: calc(1em + 4px);
 }
 
@@ -1615,66 +1507,23 @@ a:focus-visible {
   margin-top: 6.912rem;
 }
 
-/* v108: final call scenario narrative */
-.core-page #scenarios .case-call-copy {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin: 16px auto 0;
-}
-
-.core-page #scenarios .case-call-copy p {
-  margin: 0;
-  font-size: var(--text-size);
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-.core-page #scenarios .case-call-copy p + p {
-  margin-top: 16px;
-}
-
-.core-page #scenarios .case-highlight--call {
-  margin-top: 22px;
-  background: transparent;
-  padding: 0;
-}
-
-.core-page #scenarios .case-highlight--call .case-conclusion-mark {
-  display: inline;
-  padding: 2px 0;
-  background: #fffdd8;
-  line-height: calc(1em + 4px);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.core-page #scenarios .case-call-placeholder {
-  width: auto;
-  aspect-ratio: 16 / 9;
-  margin-top: 22px;
-  margin-left: calc(0px - var(--page-space));
-  margin-right: calc(0px - var(--page-space));
-  background: #ffffff;
-  box-sizing: border-box;
-}
-
-/* v109: Client + Task sections before Discovery */
-.core-page .case-section:is(#client, #task, #discovery, #mvp, #scenarios) .case-section__label,
-.core-page .case-section:is(#client, #task, #discovery, #mvp, #scenarios) .case-heading,
-.core-page .case-section:is(#client, #task, #discovery, #mvp, #scenarios) .case-lead,
-.core-page .case-section:is(#client, #task, #discovery, #mvp, #scenarios) .case-copy {
+/* v109: Task section before Discovery */
+.core-page .case-section:is(#task, #discovery, #mvp, #scenarios) .case-section__label,
+.core-page .case-section:is(#task, #discovery, #mvp, #scenarios) .case-heading,
+.core-page .case-section:is(#task, #discovery, #mvp, #scenarios) .case-lead,
+.core-page .case-section:is(#task, #discovery, #mvp, #scenarios) .case-copy{
   width: min(100%, 720px);
   max-width: 720px;
   margin-left: auto;
   margin-right: auto;
 }
 
-.core-page .case-section:is(#client, #task, #discovery, #mvp, #scenarios) > .case-block--section-start {
+.core-page .case-section:is(#task, #discovery, #mvp, #scenarios) > .case-block--section-start{
   position: relative;
   margin-top: 0;
 }
 
-.core-page .case-section:is(#client, #task, #discovery, #mvp, #scenarios) > .case-block--section-start > .case-section__label {
+.core-page .case-section:is(#task, #discovery, #mvp, #scenarios) > .case-block--section-start > .case-section__label{
   position: absolute;
   top: 0;
   left: calc(24px - var(--page-space));
@@ -1687,7 +1536,7 @@ a:focus-visible {
 }
 
 /* Same vertical rhythm for the two new sections */
-.core-page .case-section:is(#client, #task)::after {
+.core-page .case-section:is(#task)::after{
   content: "";
   display: block;
   width: calc(100vw - 48px);
@@ -1713,11 +1562,7 @@ a:focus-visible {
 }
 
 /* v113: +20% spacing from text to full-width scenario visuals */
-.core-page #scenarios .case-scenario-gallery,
-.core-page #scenarios .case-proxy-status-placeholder,
-.core-page #scenarios .case-proxy-flow-placeholder,
-.core-page #scenarios .case-notification-placeholder,
-.core-page #scenarios .case-call-placeholder {
+.core-page #scenarios .case-scenario-gallery{
   margin-top: 26.4px;
 }
 
@@ -1788,10 +1633,6 @@ a:focus-visible {
   padding-top: 0;
 }
 
-.core-page .case-section[data-case-section] + .case-section[data-case-section] {
-  margin-top: 6.912rem;
-}
-
 .core-page .case-section[data-case-section] > .case-section__label {
   position: static;
   width: auto;
@@ -1805,10 +1646,6 @@ a:focus-visible {
 }
 
 /* Keep the established divider-to-content rhythm, now from descriptor to content */
-.core-page .case-section[data-case-section] > .case-section__label + .case-block {
-  margin-top: 6.912rem;
-}
-
 /* The first descriptor also starts one rhythm unit below the hero */
 .case-body {
   padding-top: 6.912rem;
@@ -1835,11 +1672,7 @@ a:focus-visible {
 }
 
 /* Full-width scenario image/visual fields are now lightly gray against the white page */
-.core-page #scenarios .case-scenario-gallery,
-.core-page #scenarios .case-proxy-status-placeholder,
-.core-page #scenarios .case-proxy-flow-placeholder,
-.core-page #scenarios .case-notification-placeholder,
-.core-page #scenarios .case-call-placeholder {
+.core-page #scenarios .case-scenario-gallery{
   background: #f4f4f4;
 }
 
@@ -1853,12 +1686,6 @@ a:focus-visible {
 
 /* One and the same gap everywhere:
    content block -> descriptor -> content block -> next content block */
-.core-page .case-section[data-case-section] + .case-section[data-case-section],
-.core-page .case-section[data-case-section] > .case-section__label + .case-block,
-.core-page .case-section[data-case-section] > .case-block + .case-block {
-  margin-top: 6.912rem !important;
-}
-
 /* The first descriptor starts with the same rhythm from the hero */
 .case-body {
   padding-top: 6.912rem;
@@ -1924,11 +1751,6 @@ a:focus-visible {
   margin-top: 0;
 }
 
-.core-page .case-section[data-case-section] + .case-section[data-case-section],
-.core-page .case-section[data-case-section] > .case-block + .case-block {
-  margin-top: 6.912rem !important;
-}
-
 /* First block in every section starts immediately; the section gap already provides the rhythm */
 .core-page .case-section[data-case-section] > .case-block--section-start {
   position: relative;
@@ -1962,118 +1784,8 @@ a:focus-visible {
 }
 
 /* v127: +50% spacing from text to interface visuals */
-.core-page #scenarios .case-scenario-gallery,
-.core-page #scenarios .case-proxy-status-placeholder,
-.core-page #scenarios .case-proxy-flow-placeholder,
-.core-page #scenarios .case-notification-placeholder,
-.core-page #scenarios .case-call-placeholder {
+.core-page #scenarios .case-scenario-gallery{
   margin-top: 39.6px;
-}
-
-/* v128: proxy fallback scheme image */
-.core-page #scenarios .case-proxy-flow-placeholder {
-  height: auto;
-  padding: 0;
-  overflow: hidden;
-}
-
-.core-page #scenarios .case-proxy-flow-image {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* v129: vertical breathing room inside the proxy flow frame */
-.core-page #scenarios .case-proxy-flow-placeholder {
-  padding-top: 40px;
-  padding-bottom: 40px;
-}
-
-/* v131: compact usability-check table for the call scenario */
-.core-page #scenarios .case-call-table-wrap {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin: 39.6px auto 0;
-}
-
-.core-page #scenarios .case-call-table {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid #d8d8d8;
-  border-radius: 4px;
-  overflow: hidden;
-  background: #ffffff;
-  color: #111111;
-  font-size: var(--text-size);
-  line-height: 1.4;
-}
-
-.core-page #scenarios .case-call-table th,
-.core-page #scenarios .case-call-table td {
-  padding: 8px 13.5px;
-  text-align: left;
-  vertical-align: top;
-  background: #ffffff;
-  border-right: 1px solid #d8d8d8;
-  border-bottom: 1px solid #d8d8d8;
-}
-
-.core-page #scenarios .case-call-table th {
-  color: rgba(17, 17, 17, 0.6);
-  font-weight: 400;
-}
-
-.core-page #scenarios .case-call-table tr > *:last-child {
-  border-right: 0;
-}
-
-.core-page #scenarios .case-call-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.core-page #scenarios .case-call-table th:first-child,
-.core-page #scenarios .case-call-table td:first-child {
-  width: 45%;
-}
-
-.core-page #scenarios .case-call-table th:last-child,
-.core-page #scenarios .case-call-table td:last-child {
-  width: 55%;
-}
-
-.core-page #scenarios .case-highlight--call {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin: 11px auto 0;
-  padding: 0;
-  background: transparent;
-}
-
-.core-page #scenarios .case-highlight--call .case-conclusion-mark {
-  display: inline;
-  padding: 2px 0;
-  background: #fffdd8;
-  line-height: calc(1em + 4px);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-/* v132: two centered call screens inside the scenarios block */
-.case-scenario-gallery--two {
-  grid-template-columns: repeat(2, minmax(0, 229px));
-}
-
-/* v133: second visual layer for call-state system messages */
-.core-page #scenarios .case-call-messages-placeholder {
-  width: auto;
-  aspect-ratio: 16 / 9;
-  margin-top: 39.6px;
-  margin-left: calc(0px - var(--page-space));
-  margin-right: calc(0px - var(--page-space));
-  background: #f4f4f4;
-  box-sizing: border-box;
 }
 
 
@@ -2209,18 +1921,7 @@ a:focus-visible {
   background: #f4f4f4;
 }
 
-/* v149: full-width placeholder for symbolic graphics */
-.core-page #branding .case-branding-graphics-placeholder {
-  width: auto;
-  aspect-ratio: 16 / 9;
-  margin-top: 39.6px;
-  margin-left: calc(0px - var(--page-space));
-  margin-right: calc(0px - var(--page-space));
-  background: #f4f4f4;
-  box-sizing: border-box;
-}
-
-/* v150: Branding graphic is the final edge of the case */
+/* v150: Branding is the final edge of the case */
 .core-page {
   padding-bottom: 0;
 }
@@ -2230,10 +1931,6 @@ a:focus-visible {
 }
 
 .core-page #branding > .case-block:last-child {
-  margin-bottom: 0;
-}
-
-.core-page #branding .case-branding-graphics-placeholder {
   margin-bottom: 0;
 }
 
@@ -2257,26 +1954,6 @@ a:focus-visible {
 .core-nav__link {
   width: 100%;
   justify-content: center;
-}
-
-
-/* v154: centered looping motion illustrations in the final Branding field */
-.core-page #branding .case-branding-graphics-placeholder {
-  display: grid;
-  grid-template-columns: repeat(2, 343.5px);
-  place-content: center;
-  gap: 150px;
-  overflow: hidden;
-  background: #52573B;
-}
-
-.core-page #branding .case-branding-graphics-video {
-  display: block;
-  width: 343.5px;
-  height: 343.5px;
-  object-fit: contain;
-  pointer-events: none;
-  user-select: none;
 }
 
 /* v156: task intro with client context in one continuous text layer */
@@ -2317,383 +1994,10 @@ a:focus-visible {
   line-height: 1.4;
 }
 
-.core-page #task .case-task-copy p + p {
-  margin-top: 8px;
-}
-
-/* v160: single centered call screen in the first block of the in-app call scenario */
-.case-scenario-gallery--single {
-  grid-template-columns: minmax(0, 229px);
-}
-
-
-/* v162: expanded call narrative; visual slots kept as placeholders */
-.core-page #scenarios .case-call-story {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin-right: auto;
-  margin-left: auto;
-}
-
-.core-page #scenarios .case-call-story p {
-  margin: 0;
-  font-size: var(--text-size);
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.core-page #scenarios .case-call-story p + p {
-  margin-top: 8px;
-}
-
-.core-page #scenarios .case-call-widget-placeholder {
-  width: auto;
-  height: 620px;
-  margin-top: 39.6px;
-  margin-left: calc(0px - var(--page-space));
-  margin-right: calc(0px - var(--page-space));
-  background: #f4f4f4;
-  box-sizing: border-box;
-}
-
-
-/* v163: three centered call-state screens in the first in-app call block */
-.case-scenario-gallery--three {
-  grid-template-columns: repeat(3, minmax(0, 229px));
-}
-
-
-/* v165: notification scenario narrative */
-.core-page #scenarios .case-notification-story {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin-right: auto;
-  margin-left: auto;
-}
-
-.core-page #scenarios .case-notification-story p {
-  margin: 0;
-  font-size: var(--text-size);
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.core-page #scenarios .case-notification-story p + p {
-  margin-top: 8px;
-}
-
-.core-page #scenarios .case-notification-story--after {
-  margin-top: 16px;
-}
-
-
-/* v167: expanded proxy narrative */
-.core-page #scenarios .case-proxy-story {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin-right: auto;
-  margin-left: auto;
-}
-
-.core-page #scenarios .case-proxy-story p {
-  margin: 0;
-  font-size: var(--text-size);
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.core-page #scenarios .case-proxy-story p + p {
-  margin-top: 8px;
-}
-
-.core-page #scenarios .case-highlight--proxy {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin: 11px auto 0;
-  padding: 0;
-  background: transparent;
-}
-
-
-/* v168: QR decision-making and finished scenario now live inside Discovery question 1 */
-.core-page #discovery .case-discovery-subheading {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin: 39.6px auto 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-}
-
-.core-page #discovery .case-discovery-subheading + .case-outline-table__intro {
-  margin-top: 8px;
-}
-
-.core-page #discovery .case-table-cell--muted {
-  color: #8a8a8a;
-}
-
-.core-page #discovery .case-discovery-result {
-  margin-top: 16px;
-}
 
 .core-page #discovery .case-scenario-gallery {
   margin-top: 39.6px;
   background: #f4f4f4;
-}
-
-.core-page #discovery .case-discovery-result--after {
-  margin-top: 39.6px;
-}
-
-
-/* v169: article rhythm for the merged contact Discovery block */
-.core-page #discovery .case-block--contact > .case-heading + .case-discovery-article {
-  margin-top: 48px;
-}
-
-.core-page #discovery .case-discovery-article {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.core-page #discovery .case-discovery-article__text {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin: 0 auto;
-  font-size: var(--text-size);
-  font-weight: 400;
-  line-height: 1.5;
-  color: #111111;
-}
-
-.core-page #discovery .case-discovery-article > .case-outline-table-wrap,
-.core-page #discovery .case-discovery-article > .case-scenario-gallery {
-  margin-top: 0;
-}
-
-.core-page #discovery .case-discovery-article > .case-scenario-gallery {
-  background: #f4f4f4;
-}
-
-
-/* v175: unresolved cells use the same gray as section descriptors */
-.core-page #discovery .case-table-cell--muted {
-  color: #8a8a8a !important;
-}
-
-
-/* v178: merge ready-made app and Briar research into one compact narrative block */
-.core-page #discovery .case-reference-story {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin: 48px auto 0;
-}
-
-.core-page #discovery .case-reference-story p {
-  margin: 0;
-  font-size: var(--text-size);
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-.core-page #discovery .case-reference-story p + p {
-  margin-top: 22px;
-}
-
-
-/* v182: five centered screens for the second QR user flow */
-.case-scenario-gallery--five {
-  grid-template-columns: repeat(5, minmax(0, 229px));
-}
-
-
-/* v183: coded six-step QR flow with directional connectors */
-.core-page #scenarios .case-contact-flow {
-  --flow-screen: 229px;
-  --flow-arrow: clamp(198px, 15vw, 270px);
-  --flow-ink: #b6b6b0;
-
-  display: grid;
-  grid-template-columns:
-    var(--flow-screen)
-    var(--flow-arrow)
-    var(--flow-screen)
-    var(--flow-arrow)
-    var(--flow-screen);
-  grid-template-rows: auto 104px auto;
-  align-items: center;
-  justify-content: center;
-  width: auto;
-  margin-left: calc(0px - var(--page-space));
-  margin-right: calc(0px - var(--page-space));
-  padding: 96px clamp(36px, 6vw, 96px);
-  background: #f4f4f4;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-.core-page #scenarios .case-contact-flow__screen {
-  display: block;
-  width: var(--flow-screen);
-  max-width: var(--flow-screen);
-  height: auto;
-  justify-self: center;
-}
-
-.core-page #scenarios .case-contact-flow__screen--1 { grid-column: 1; grid-row: 1; }
-.core-page #scenarios .case-contact-flow__screen--2 { grid-column: 3; grid-row: 1; }
-.core-page #scenarios .case-contact-flow__screen--3 { grid-column: 5; grid-row: 1; }
-.core-page #scenarios .case-contact-flow__screen--4 { grid-column: 5; grid-row: 3; }
-.core-page #scenarios .case-contact-flow__screen--5 { grid-column: 3; grid-row: 3; }
-.core-page #scenarios .case-contact-flow__screen--6 { grid-column: 1; grid-row: 3; }
-
-.core-page #scenarios .case-contact-flow__arrow {
-  position: relative;
-  color: var(--flow-ink);
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.25;
-  box-sizing: border-box;
-}
-
-.core-page #scenarios .case-contact-flow__arrow--1 { grid-column: 2; grid-row: 1; }
-.core-page #scenarios .case-contact-flow__arrow--2 { grid-column: 4; grid-row: 1; }
-.core-page #scenarios .case-contact-flow__arrow--3 {
-  grid-column: 5;
-  grid-row: 2;
-  justify-self: center;
-  align-self: stretch;
-}
-.core-page #scenarios .case-contact-flow__arrow--4 { grid-column: 4; grid-row: 3; }
-.core-page #scenarios .case-contact-flow__arrow--5 { grid-column: 2; grid-row: 3; }
-
-.core-page #scenarios .case-contact-flow__arrow--right,
-.core-page #scenarios .case-contact-flow__arrow--left {
-  width: 100%;
-  min-width: 0;
-  padding-top: 28px;
-}
-
-.core-page #scenarios .case-contact-flow__label {
-  position: absolute;
-  color: var(--ink);
-  white-space: normal;
-  text-align: center;
-}
-
-.core-page #scenarios .case-contact-flow__arrow--right .case-contact-flow__label,
-.core-page #scenarios .case-contact-flow__arrow--left .case-contact-flow__label {
-  top: 0;
-  left: 50%;
-  width: calc(100% - 12px);
-  transform: translateX(-50%);
-  text-align: center;
-}
-
-.core-page #scenarios .case-contact-flow__label--state {
-  display: inline-block;
-  width: auto !important;
-  max-width: 132px;
-  padding: 2px 6px;
-  background: #f4f4f4;
-  text-align: center;
-}
-
-.core-page #scenarios .case-contact-flow__line {
-  position: relative;
-  display: block;
-  background: var(--flow-ink);
-}
-
-/* All connectors have a start dot and a triangular arrowhead. */
-.core-page #scenarios .case-contact-flow__line::before {
-  content: "";
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--flow-ink);
-}
-
-.core-page #scenarios .case-contact-flow__line::after {
-  content: "";
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-
-.core-page #scenarios .case-contact-flow__arrow--right .case-contact-flow__line,
-.core-page #scenarios .case-contact-flow__arrow--left .case-contact-flow__line {
-  width: calc(100% - 18px);
-  height: 2px;
-  margin: 0 9px;
-}
-
-.core-page #scenarios .case-contact-flow__arrow--right .case-contact-flow__line::before {
-  left: -4px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.core-page #scenarios .case-contact-flow__arrow--right .case-contact-flow__line::after {
-  right: -7px;
-  top: 50%;
-  transform: translateY(-50%);
-  border-top: 6px solid transparent;
-  border-bottom: 6px solid transparent;
-  border-left: 9px solid var(--flow-ink);
-}
-
-.core-page #scenarios .case-contact-flow__arrow--left .case-contact-flow__line::before {
-  right: -4px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.core-page #scenarios .case-contact-flow__arrow--left .case-contact-flow__line::after {
-  left: -7px;
-  top: 50%;
-  transform: translateY(-50%);
-  border-top: 6px solid transparent;
-  border-bottom: 6px solid transparent;
-  border-right: 9px solid var(--flow-ink);
-}
-
-.core-page #scenarios .case-contact-flow__arrow--down {
-  width: 160px;
-  min-height: 104px;
-}
-
-.core-page #scenarios .case-contact-flow__arrow--down .case-contact-flow__label {
-  left: 50%;
-  top: 50%;
-  width: 132px;
-  transform: translate(-50%, -50%) translateY(-12px);
-  text-align: center;
-}
-
-.core-page #scenarios .case-contact-flow__arrow--down .case-contact-flow__line {
-  width: 2px;
-  height: calc(100% - 18px);
-  margin: 9px auto;
-}
-
-.core-page #scenarios .case-contact-flow__arrow--down .case-contact-flow__line::before {
-  top: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.core-page #scenarios .case-contact-flow__arrow--down .case-contact-flow__line::after {
-  bottom: -7px;
-  left: 50%;
-  transform: translateX(-50%);
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-top: 9px solid var(--flow-ink);
 }
 
 /* v188: one 720px editorial grid for all case text and tables */
@@ -2705,41 +2009,14 @@ a:focus-visible {
 .core-page .case-body .case-subheading,
 .core-page .case-body .case-highlight,
 .core-page .case-body .case-task-copy,
-.core-page .case-body .case-reference-story,
 .core-page .case-body .case-article-copy,
-.core-page .case-body .case-discovery-article__text,
-.core-page .case-body .case-outline-table__intro,
-.core-page .case-body .case-outline-table__conclusion,
 .core-page .case-body .case-outline-table-wrap,
-.core-page .case-body .case-table-wrap,
-.core-page .case-body .case-call-story,
-.core-page .case-body .case-notification-story,
-.core-page .case-body .case-proxy-story {
+.core-page .case-body .case-table-wrap{
   width: min(100%, 720px) !important;
   max-width: 720px !important;
   margin-left: auto !important;
   margin-right: auto !important;
   box-sizing: border-box;
-}
-
-/* Contact article moved from Discovery to Scenarios: keep the same editorial rhythm. */
-.core-page #scenarios .case-block--contact > .case-heading + .case-discovery-article {
-  margin-top: 48px;
-}
-
-.core-page #scenarios .case-discovery-article {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.core-page #scenarios .case-discovery-article > .case-outline-table-wrap,
-.core-page #scenarios .case-discovery-article > .case-contact-flow {
-  margin-top: 0;
-}
-
-.core-page #scenarios .case-table-cell--muted {
-  color: #8a8a8a !important;
 }
 
 /* Outline tables use the same 720px grid and visual treatment in every section. */
@@ -2806,8 +2083,7 @@ a:focus-visible {
 }
 
 /* Yellow conclusions stay on the editorial grid; only the text itself is highlighted. */
-.core-page .case-body .case-outline-table__conclusion,
-.core-page .case-body .case-highlight {
+.core-page .case-body .case-highlight{
   padding: 0;
   background: transparent;
 }
@@ -2823,226 +2099,20 @@ a:focus-visible {
 
 /* Full-width visual fields deliberately remain outside the 720px text grid. */
 .core-page .case-body .case-scenario-gallery,
-.core-page .case-body .case-contact-flow,
-.core-page .case-body .case-proxy-status-placeholder,
-.core-page .case-body .case-proxy-flow-placeholder,
-.core-page .case-body .case-notification-placeholder,
-.core-page .case-body .case-call-placeholder,
-.core-page .case-body .case-call-widget-placeholder,
-.core-page .case-body .case-call-messages-placeholder,
-.core-page .case-body .case-branding-graphics-placeholder,
-.core-page .case-body .media-placeholder--feature {
+.core-page .case-body .media-placeholder--feature{
   max-width: none;
 }
 
-/* v189: QR article uses the same text rhythm as “Звонок внутри приложения” */
-.core-page #scenarios .case-block--contact > .case-heading + .case-discovery-article {
-  margin-top: 38.4px;
-}
-
-.core-page #scenarios .case-discovery-article {
-  display: block;
-}
-
-.core-page #scenarios .case-discovery-article > * {
-  margin-top: 22px;
-}
-
-.core-page #scenarios .case-discovery-article > :first-child {
-  margin-top: 0;
-}
-
-.core-page #scenarios .case-discovery-article__text {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin-right: auto;
-  margin-left: auto;
-  font-size: var(--text-size);
-  font-weight: 400;
-  line-height: 1.4;
-  color: #111111;
-}
-
-.core-page #scenarios .case-discovery-article__text + .case-discovery-article__text {
-  margin-top: 8px;
-}
-
-.core-page #scenarios .case-discovery-article > .case-outline-table-wrap,
-.core-page #scenarios .case-discovery-article > .case-highlight,
-.core-page #scenarios .case-discovery-article > .case-contact-flow {
-  margin-top: 22px;
-}
-
-
-/* v192: chat-control narrative and two labeled interface slots */
-.core-page #scenarios .case-chat-story {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.core-page #scenarios .case-chat-story p {
-  margin: 0;
-  font-size: var(--text-size);
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.core-page #scenarios .case-chat-story p + p {
-  margin-top: 8px;
-}
-
-.core-page #scenarios .case-chat-indicators {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 72px;
-  width: auto;
-  margin-top: 22px;
-  margin-left: calc(0px - var(--page-space));
-  margin-right: calc(0px - var(--page-space));
-  padding: 96px clamp(48px, 7vw, 120px);
-  background: #f4f4f4;
-  box-sizing: border-box;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
-.core-page #scenarios .case-chat-indicators__item {
-  width: 229px;
-  min-width: 229px;
-  margin: 0;
-}
-
-.core-page #scenarios .case-chat-indicators__label {
-  display: block;
-  margin: 0 0 24px;
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.35;
-  text-align: center;
-}
-
-.core-page #scenarios .case-chat-indicators__screen {
-  display: block;
-  width: 229px;
-  height: auto;
-  aspect-ratio: 945 / 2048;
-  background: #ffffff;
-  border: 1px solid #e4e4e4;
-  box-sizing: border-box;
-}
-
-
-/* v199: consistent paragraph rhythm and call-table breathing room */
-.core-page .case-body .case-task-copy p + p,
-.core-page .case-body .case-reference-story p + p,
-.core-page .case-body .case-article-copy p + p,
-.core-page .case-body .case-call-story p + p,
-.core-page .case-body .case-notification-story p + p,
-.core-page .case-body .case-proxy-story p + p,
-.core-page .case-body .case-chat-story p + p {
-  margin-top: 16px !important;
-}
-
-.core-page #scenarios .case-discovery-article__text + .case-discovery-article__text {
-  margin-top: 16px !important;
-}
-
-.core-page #scenarios .case-block--call .case-subblock > .case-outline-table-wrap {
-  margin-top: 22px !important;
-}
-
-.core-page #scenarios .case-block--call .case-subblock > .case-outline-table-wrap + .case-call-story {
-  margin-top: 22px !important;
-}
 
 
 /* v200: one consistent text-to-visual gap across the case */
-.core-page .case-body :is(
-  .case-lead,
-  .case-copy,
-  .case-highlight,
-  .case-outline-table__conclusion,
-  .case-discovery-article__text,
-  .case-call-story,
-  .case-notification-story,
-  .case-proxy-story,
-  .case-article-copy,
-  .case-reference-story,
-  .case-task-copy
-) + :is(
-  .case-scenario-gallery,
-  .case-contact-flow,
-  .case-chat-indicators,
-  .case-proxy-status-placeholder,
-  .case-proxy-flow-placeholder,
-  .case-notification-placeholder,
-  .case-call-placeholder,
-  .case-call-widget-placeholder,
-  .case-call-messages-placeholder,
-  .case-branding-graphics-placeholder,
-  .media-placeholder--feature
-),
-.core-page .case-body .case-chat-story + .case-chat-indicators {
+.core-page .case-body :is(.case-lead, .case-copy, .case-highlight, .case-article-copy, .case-task-copy) + :is(.case-scenario-gallery, .media-placeholder--feature){
   margin-top: 22px !important;
-}
-
-
-/* v204: onboarding narrative */
-.core-page #scenarios .case-onboarding-story {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin-right: auto;
-  margin-left: auto;
-}
-
-.core-page #scenarios .case-onboarding-story p {
-  margin: 0;
-  font-size: var(--text-size);
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.core-page #scenarios .case-onboarding-story p + p {
-  margin-top: 16px;
-}
-
-.core-page #scenarios .case-onboarding-story + .case-scenario-gallery {
-  margin-top: 48px !important;
 }
 
 
 /* v205: one generous paragraph-to-visual gap, based on the proxy subblock rhythm */
-.core-page .case-body :is(
-  .case-lead,
-  .case-copy,
-  .case-highlight,
-  .case-outline-table__conclusion,
-  .case-discovery-article__text,
-  .case-call-story,
-  .case-notification-story,
-  .case-proxy-story,
-  .case-onboarding-story,
-  .case-chat-story,
-  .case-article-copy,
-  .case-reference-story,
-  .case-task-copy
-) + :is(
-  .case-scenario-gallery,
-  .case-contact-flow,
-  .case-chat-indicators,
-  .case-proxy-status-placeholder,
-  .case-proxy-flow-placeholder,
-  .case-notification-placeholder,
-  .case-call-placeholder,
-  .case-call-widget-placeholder,
-  .case-call-messages-placeholder,
-  .case-branding-graphics-placeholder,
-  .media-placeholder--feature
-) {
+.core-page .case-body :is(.case-lead, .case-copy, .case-highlight, .case-article-copy, .case-task-copy) + :is(.case-scenario-gallery, .media-placeholder--feature){
   margin-top: 48px !important;
 }
 
@@ -3107,7 +2177,7 @@ a:focus-visible {
 }
 
 
-/* v222: animated symbolic illustration overlays inside QR flow and onboarding */
+/* v222: animated symbolic illustration overlays in onboarding */
 .core-page #scenarios .case-animated-screen {
   position: relative;
   overflow: hidden;
@@ -3132,21 +2202,6 @@ a:focus-visible {
   pointer-events: none;
 }
 
-.core-page #scenarios .case-animated-screen--contact-flow .case-animated-screen__video {
-  width: calc(100% - 20px);
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.core-page #scenarios .case-contact-flow__screen--1.case-animated-screen--contact-flow .case-animated-screen__video {
-  top: calc(50% - 2px);
-}
-
-.core-page #scenarios .case-contact-flow__screen--5.case-animated-screen--contact-flow .case-animated-screen__video {
-  top: 50%;
-}
-
 .core-page #scenarios .case-scenario-gallery__item {
   position: relative;
   width: 100%;
@@ -3161,11 +2216,6 @@ a:focus-visible {
 
 .core-page #scenarios .case-scenario-gallery__item--onboarding .case-animated-screen__video {
   transform: translateY(22px);
-}
-
-/* v224: keep the branding illustration block in markup, but hide it for now */
-.core-page #branding .case-branding-graphics-placeholder[hidden] {
-  display: none !important;
 }
 
 
@@ -3214,47 +2264,9 @@ a:focus-visible {
   color: var(--ink);
 }
 
-
-
-/* v239: final Launch section */
-.core-page #launch .case-heading,
-.core-page #launch .case-copy {
-  width: min(100%, 720px);
-  max-width: 720px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.core-page #launch > .case-block--section-start {
-  position: relative;
-}
-
-.core-page #launch > .case-block--section-start > .case-section__label {
-  position: absolute !important;
-  top: 0;
-  left: calc(24px - var(--page-space));
-  width: auto !important;
-  max-width: none !important;
-  margin: 0 !important;
-  color: #8a8a8a !important;
-  font-size: var(--text-size);
-  line-height: 1.4;
-  white-space: normal;
-  text-align: center;
-}
-
-.core-page #launch .case-heading + .case-copy {
-  margin-top: 16px;
-}
-
 /* Branding is no longer the final section. */
 .core-page #branding > .case-block:last-child {
   margin-bottom: 0;
-}
-
-/* Keep the standard end gap after the true final block. */
-.core-page #launch > .case-block:last-child {
-  margin-bottom: 6.912rem;
 }
 
 
@@ -3524,16 +2536,6 @@ a:focus-visible {
   margin-top: 32px !important;
 }
 
-.core-page .case-block--success-metrics .case-outline-table__intro + .case-outline-table-wrap {
-  margin-top: 16px !important;
-}
-
-
-/* v273: ECHO value paths before pricing. */
-.core-page .case-block--value-path .case-outline-table__intro + .case-outline-table-wrap {
-  margin-top: 16px !important;
-}
-
 .core-page .case-block--value-path .echo-value-path__conclusion {
   margin-top: 32px !important;
 }
@@ -3741,9 +2743,6 @@ a:focus-visible {
   line-height: 1.5;
 }
 
-.echo-page #results .case-article-copy p + p {
-  margin-top: 16px;
-}
 
 
 /* v302: make the ECHO architecture diagram and its gray frame ~25% shorter. */
@@ -4101,16 +3100,6 @@ a.core-intro__project-link {
 }
 
 
-/* v338: usability check after the second call visual. */
-.core-page #scenarios .case-call-story--usability {
-  margin-top: 39.6px;
-}
-
-.core-page #scenarios .case-highlight--usability-result {
-  margin-top: 11px;
-}
-
-
 /* Homepage closing motto: centered, secondary text, balanced vertical spacing. */
 .ai-site-credit {
   display: flex;
@@ -4361,22 +3350,19 @@ a.core-intro__project-link {
 
 /* v361: CORE opening: three separate editorial descriptors and aligned text.
    Keep the existing visual system, but make Client/Problem/Task rhythm consistent. */
-.core-page .case-body > .case-section:is(#client, #problem, #task, #discovery) {
+.core-page .case-body > .case-section:is(#problem, #task, #discovery){
   padding-top: 0;
 }
-.core-page .case-body > .case-section:is(#client, #problem, #task) {
+.core-page .case-body > .case-section:is(#problem, #task){
   margin-top: 0;
 }
-.core-page .case-body > .case-section:is(#client, #problem, #task, #discovery):not(#client) {
-  margin-top: 6.912rem;
-}
-.core-page .case-body > .case-section:is(#client, #problem, #task) > .case-block--section-start,
-.core-page .case-body > #discovery > .case-block--section-start:first-of-type {
+.core-page .case-body > .case-section:is(#problem, #task) > .case-block--section-start,
+.core-page .case-body > #discovery > .case-block--section-start:first-of-type{
   position: relative;
   margin-top: 0;
 }
-.core-page .case-body > .case-section:is(#client, #problem, #task) > .case-block--section-start > .case-section__label,
-.core-page .case-body > #discovery > .case-block--section-start:first-of-type > .case-section__label {
+.core-page .case-body > .case-section:is(#problem, #task) > .case-block--section-start > .case-section__label,
+.core-page .case-body > #discovery > .case-block--section-start:first-of-type > .case-section__label{
   position: absolute;
   top: 0;
   left: calc(24px - var(--page-space));
@@ -4959,7 +3945,7 @@ a.core-intro__project-link {
 .core-page .contact-app__camera-window{background:transparent;box-shadow:0 0 0 100vmax rgba(0,0,0,.4);z-index:3;pointer-events:none}
 .core-page .contact-app__scan-frame{z-index:4}
 .core-page .contact-app__camera-heading,.core-page .contact-app__cancel{z-index:5}
-@media(prefers-reduced-motion:reduce){.core-page .contact-app__camera-actor{transition:none!important}}
+@media(prefers-reduced-motion:reduce) {.core-page .contact-app__camera-actor{transition:none!important}}
 
 /* v395 — Figma Contacts screen: only Local receives the 24px status stripe.
    Remove the inherited proxy header background, and attach the 84px tab bar
@@ -5423,6 +4409,135 @@ a.core-intro__project-link {
   padding-bottom: 6.912rem;
 }
 
+/* ============================================================
+   Shared case vertical rhythm — single source of truth.
+   Case Body 120 -> Section 48 -> Content Group 32 ->
+   Semantic Block 16 (headed 48) -> elements 16; list 4.
+   Only parent gap owns vertical spacing; component internals
+   (table cell padding, Image Frame padding/caption, bullet size)
+   stay untouched.
+   ============================================================ */
+.core-page .case-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-gap-section);
+  padding-top: var(--case-padding-body);
+  padding-bottom: var(--case-padding-body);
+}
+.core-page .case-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-gap-heading);
+}
+.core-page .scenario-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-gap-section);
+}
+.core-page .content-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-gap-block);
+}
+.core-page .semantic-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-gap-content);
+}
+.core-page .semantic-block.semantic-block--headed,
+.core-page .case-block.semantic-block--headed {
+  gap: var(--case-gap-heading);
+}
+.core-page .semantic-block__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-gap-content);
+}
+.core-page .case-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-gap-content);
+}
+.core-page .case-block.case-block--section-start {
+  gap: var(--case-gap-heading);
+}
+.core-page .case-body > .case-section:last-child {
+  padding-bottom: 0 !important;
+}
+
+/* Shared section/scenario header: descriptor in the gutter on desktop,
+   above the heading in narrow windows. */
+.core-page .case-section__header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.core-page .case-section__header > .case-section__label {
+  position: absolute;
+  top: 0;
+  left: calc(24px - var(--page-space));
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  color: #8a8a8a !important;
+  font: 400 var(--text-size)/1.4 "Arial Portfolio", Arial, sans-serif;
+  font-size: var(--text-size) !important;
+  white-space: nowrap !important;
+  text-align: left;
+}
+.core-page .case-section__header > .case-heading {
+  width: min(100%, 720px);
+  max-width: 720px;
+  margin: 0 auto !important;
+}
+
+/* Structural containers own no vertical padding; parent gaps own rhythm. */
+.core-page .case-body :is(
+  .case-section,
+  .scenario-group,
+  .content-group,
+  .semantic-block,
+  .semantic-block__body
+) {
+  padding-block: 0 !important;
+}
+
+/* Zero every inter-content vertical margin. Internal component spacing
+   (table cell padding, Image Frame padding/caption, bullet marker) stays. */
+.core-page .case-body :is(
+  .case-section,
+  .scenario-group,
+  .content-group,
+  .semantic-block,
+  .semantic-block__body,
+  .case-block,
+  .case-block--section-start,
+  .case-section__header,
+  .case-heading,
+  .case-lead,
+  .case-copy,
+  .case-article-copy,
+  .x5-copy,
+  .case-outline-table-wrap,
+  .case-table-wrap,
+  .x5-table-wrap,
+  .case-highlight,
+  .x5-conclusion,
+  .core-tracker-intro__value-list,
+  .echo-desktop-gallery,
+  .core-tracker-task-gallery,
+  .proxy-visual,
+  .case-agreed-visual,
+  .core-opening-sections,
+  .image-frame,
+  .case-scenario-gallery,
+  h1, h2, h3, h4, h5, h6,
+  p, ul, ol, li, figure, blockquote
+) {
+  margin-block: 0 !important;
+}
+
 /* v427 — unified light anchor navigation, promoted from the CORE Tracker case.
    One shared look for every case: full-width white bar, light dropdown. */
 .core-page .core-nav {
@@ -5477,6 +4592,9 @@ a.core-intro__project-link {
 
 /* v428 — shared "Мой вклад" bullet list (from the CORE Tracker case). */
 .core-tracker-intro__value-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-gap-list);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -5484,9 +4602,6 @@ a.core-intro__project-link {
 .core-tracker-intro__value-list li {
   position: relative;
   padding-left: 16px;
-}
-.core-tracker-intro__value-list li + li {
-  margin-top: 4px;
 }
 .core-tracker-intro__value-list li::before {
   content: "";
@@ -5497,4 +4612,53 @@ a.core-intro__project-link {
   height: 5px;
   border-radius: 50%;
   background: currentColor;
+}
+
+/* Image Frame — the shared container for images in case bodies.
+   The frame owns its background, equal inner padding, centering and
+   adaptive multi-image grid. The outer 48px gap is the page rhythm. */
+.core-page .case-body .image-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: var(--image-frame-row-gap) var(--image-frame-column-gap);
+  width: auto;
+  margin: 0 calc(0px - var(--page-space)) 0;
+  padding: var(--image-frame-padding);
+  background: var(--image-frame-bg);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.core-page .case-body .image-frame--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  .core-page .case-body .image-frame--pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.core-page .case-body .image-frame__item {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.core-page .case-body .image-frame__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  margin-inline: auto;
+}
+.core-page .case-body .image-frame__caption {
+  margin: 0 0 var(--image-frame-caption-gap);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
 }
