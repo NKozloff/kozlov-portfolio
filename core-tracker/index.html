@@ -6,23 +6,14 @@
   <meta name="description" content="Переработка UX UI консьерж-сервиса и упрощение ключевых рабочих сценариев с помощью AI без Figma. Кейс продуктового дизайнера Никиты Козлова." />
   <title>Переосмыслил UX UI консьерж-сервиса и упростил ключевые рабочие сценарии, используя AI вместо Figma — Козлов Никита</title>
   <link rel="icon" href="../favicon.ico?v=240" sizes="any" />
-  <link rel="stylesheet" href="../styles.css?v=427-unified-nav" />
+  <link rel="stylesheet" href="../styles.css?v=434-case-rhythm" />
 <style>
 .x5-page .core-intro__media{background:#f4f4f4}
 .x5-page .x5-intro__media{justify-content:flex-end;align-items:center;background:#f4f4f4}
 /* Match ECHO’s visible cover rectangle while keeping the X5 screenshot’s aspect ratio undistorted. */
 .x5-page .x5-intro__cover-frame{height:80%;aspect-ratio:1473 / 1425;flex:0 0 auto;overflow:hidden}
 .x5-page .x5-intro__cover-frame .x5-intro__cover-image{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:left center}
-.x5-page .case-body{padding-top:6.912rem;padding-bottom:6.912rem}
-.x5-page .case-body>.case-section{width:100%;margin:6.912rem auto 0;padding-top:0}
-.x5-page .case-body>.case-section:first-child{margin-top:0}
-.x5-page .case-section>.case-block{position:relative;margin-top:5.76rem}
-.x5-page .case-section>.case-block:first-child{margin-top:0}
-.x5-page .case-section>.case-block>:is(.case-heading,.case-lead,.case-highlight,.x5-table-wrap){width:min(100%,720px);max-width:720px;margin-left:auto;margin-right:auto;box-sizing:border-box}
-.x5-page .case-section .case-block--section-start>.case-section__label{position:absolute;top:0;left:calc(24px - var(--page-space));width:auto;max-width:none;margin:0;color:#8a8a8a;font:400 var(--text-size)/1.4 "Arial Portfolio",Arial,sans-serif;text-align:left;white-space:nowrap}
-.x5-page .case-block>.case-heading+.case-lead,.x5-page .case-block>.case-heading+.x5-table-wrap{margin-top:2.666667rem}
-.x5-page .case-block>.x5-table-wrap+.x5-conclusion{margin-top:2rem}
-.x5-page .case-block>.case-lead+.x5-table-wrap{margin-top:1.466667rem}
+.x5-page .case-body :is(.case-heading,.case-lead,.case-highlight,.x5-copy,.x5-table-wrap){width:min(100%,720px);max-width:720px;margin-left:auto;margin-right:auto;box-sizing:border-box}
 .x5-page .x5-copy{font:400 var(--text-size)/1.4 "Arial Portfolio",Arial,sans-serif}
 .x5-page .x5-conclusion{padding:0;background:transparent;line-height:1.4}
 .x5-page .x5-conclusion .case-conclusion-mark{display:inline;background:#fffdd8;padding:2px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -31,7 +22,7 @@
 .x5-page .case-body .x5-table{table-layout:fixed !important}.x5-page .case-body .x5-table th,.x5-page .case-body .x5-table td{width:auto !important; min-width:0; max-width:none;text-align:left;vertical-align:top;overflow-wrap:break-word;word-break:normal;box-sizing:border-box}
 .x5-page .x5-table th{font-weight:700}
 .x5-page .core-nav__scenarios{position:relative}
-@media(max-width:1280px) and (min-width:1024px){.x5-page .case-section .case-block--section-start>.case-section__label{position:static;margin:0 auto 1.333333rem;width:min(100%,720px)}}
+@media(max-width:1280px) and (min-width:1024px){.x5-page .case-section__header{gap:var(--case-gap-label)}.x5-page .case-section__header>.case-section__label{position:static;width:min(100%,720px);max-width:720px;margin:0 auto;white-space:normal}}
 @media(prefers-reduced-motion:reduce){.x5-page .core-nav{transition:none}}
 /* Match ECHO's visible cover placement: keep the screenshot at 80% height,
    show its left edge with a 10% inset, and clip the right side. */
@@ -169,7 +160,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery {
   gap: 40px;
   width: calc(100% + 2 * var(--page-space));
   max-width: none;
-  margin: 2.666667rem calc(-1 * var(--page-space)) 0;
+  margin: 0 calc(-1 * var(--page-space)) 0;
   padding: var(--tracker-task-frame-pad-block) clamp(32px, 4vw, 64px);
   background: #f4f4f4;
   box-sizing: border-box;
@@ -206,65 +197,33 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
 
 .core-tracker2-page #scenario-overview .core-tracker-result-metric{white-space:nowrap}
 .core-tracker2-page #scenario-overview .core-tracker-result-percent{font-family:Arial,sans-serif;font-size:20px;font-weight:400;line-height:1;}
-/* CORE Tracker 2 case body: four spacing levels only.
-   L1 sections: 6.912rem (124px, global rule) · L2 heading: 48px · L3 blocks: 32px · L4 inside a block: 24px. */
-body.core-page.core-tracker2-page .case-section > .case-block + .case-block { margin-top: 32px !important; }
-body.core-page.core-tracker2-page .case-section > .case-block--section-start:not(:has(.case-lead, .x5-table-wrap)) + .case-block { margin-top: 48px !important; }
-/* The first child's top margin must not collapse out of a block and inflate the block rhythm. */
-body.core-page.core-tracker2-page .case-section > .case-block > :first-child { margin-top: 0 !important; }
-body.core-page.core-tracker2-page .case-block > .case-heading + .case-lead,
-body.core-page.core-tracker2-page .case-block > .case-heading + .x5-table-wrap { margin-top: 48px !important; }
-body.core-page.core-tracker2-page .case-block > .case-lead + .x5-table-wrap,
-body.core-page.core-tracker2-page .case-block > .x5-table-wrap + .case-lead,
-body.core-page.core-tracker2-page .case-block > .x5-table-wrap + .x5-conclusion,
-body.core-page.core-tracker2-page .case-block > .case-lead + .x5-conclusion { margin-top: 24px !important; }
-
-/* On narrow screens descriptors sit above their headings in the 720px column.
-   On desktop they return to the left column (positioning comes from the base styles). */
 @media (max-width: 1099px) {
-  body.core-tracker2-page .case-section[data-case-section] > .case-block--section-start > .case-section__label {
+  .core-tracker2-page .case-section__header {
+    gap: var(--case-gap-label);
+  }
+  .core-tracker2-page .case-section__header > .case-section__label {
     position: static !important;
     width: min(100%, 720px) !important;
     max-width: 720px !important;
-    margin: 0 auto 24px !important;
+    margin: 0 auto !important;
     text-align: left !important;
     white-space: normal;
   }
 }
+
+/* On narrow screens descriptors sit above their headings in the 720px column.
+   On desktop they return to the left column (positioning comes from the base styles). */
+
 /* Long product links: keep the shared submenu inside the viewport, anchored to the toggle's right edge. */
 /* CORE Tracker 2 only: restore spacing before Problem after the new Context section. */
-.core-tracker2-page .case-body > #context + #problem {
-  margin-top: 6.912rem !important;
-}
-/* Cover "Мой вклад": compact bulleted list with hanging indent. */
-.core-tracker-intro__value-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.core-tracker-intro__value-list li {
-  position: relative;
-  padding-left: 16px;
-}
-.core-tracker-intro__value-list li + li {
-  margin-top: 4px;
-}
-.core-tracker-intro__value-list li::before {
-  content: "";
-  position: absolute;
-  left: 3px;
-  top: 0.55em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-}
+
+
 </style>
 </head>
 <body class="core-page core-page--condensed typography-only x5-page core-tracker2-page">
   <main class="core-intro" id="cover">
     <section class="core-intro__copy" aria-labelledby="tracker-title">
-      <h1 class="core-intro__title" id="tracker-title">Перестроил рабочий цикл заказчика: меньше сервисов, выше конфиденциальность и удобнее интерфейс</h1>
+      <h1 class="core-intro__title" id="tracker-title">Избавил заказчика от необходимости хранить данные в 2 внешних сервисах. Привёл UI в соответствие с его ожиданиями</h1>
       <div class="core-intro__details">
         <section class="core-intro__group">
           <p class="core-intro__label">Мой вклад</p>
@@ -296,54 +255,50 @@ body.core-page.core-tracker2-page .case-block > .case-lead + .x5-conclusion { ma
     <img src="../assets/icon-close.svg" alt="" width="24" height="24" />
   </a>
   <div class="case-body">
-<section class="case-section" id="context" data-case-section data-nav-anchor="context">
-<div class="case-block case-block--section-start"><p class="case-section__label">Контекст</p><h2 class="case-heading">Веб-платформа объединила личные и рабочие процессы частного бизнесмена в едином пространстве</h2><p class="case-lead x5-copy">Платформа обеспечивает централизованное хранение данных, управление операционной деятельностью и контроль исполнения.</p></div>
+<section class="case-section" id="context" data-case-section="" data-nav-anchor="context">
+<div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Контекст</p><h2 class="case-heading">Веб-платформа объединила личные и рабочие процессы частного бизнесмена в едином пространстве</h2></div><div class="semantic-block__body"><p class="case-lead x5-copy">Платформа обеспечивает централизованное хранение данных, управление операционной деятельностью и контроль исполнения.</p></div></div></div>
 </section>
 
-<section class="case-section" id="problem" data-case-section data-nav-anchor="problem">
-<div class="case-block case-block--section-start"><p class="case-section__label">Проблема</p><h2 class="case-heading">По мере развития платформы накапливались проблемы в рабочих сценариях и росло недовольство заказчика</h2><p class="case-lead x5-copy">Часть функций была неудобной, необходимых возможностей не хватало, а команде разработки не хватало дизайн-экспертизы для дальнейшего развития интерфейса.</p></div>
+<section class="case-section" id="problem" data-case-section="" data-nav-anchor="problem">
+<div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Проблема</p><h2 class="case-heading">По мере развития платформы накапливались проблемы в рабочих сценариях и росло недовольство заказчика</h2></div><div class="semantic-block__body"><p class="case-lead x5-copy">Часть функций была неудобной, необходимых возможностей не хватало, а команде разработки не хватало дизайн-экспертизы для дальнейшего развития интерфейса.</p></div></div></div>
 </section>
 
-<section class="case-section" id="users" data-case-section data-nav-anchor="users">
-<div class="case-block case-block--section-start"><p class="case-section__label">Пользователи</p><h2 class="case-heading">Основную работу с платформой выполнял бизнес-ассистент</h2><p class="case-lead x5-copy">Он вёл большую часть операционных процессов и пользовался сервисом чаще самого заказчика.</p></div>
+<section class="case-section" id="users" data-case-section="" data-nav-anchor="users">
+<div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Пользователи</p><h2 class="case-heading">Основную работу с платформой выполнял бизнес-ассистент</h2></div><div class="semantic-block__body"><p class="case-lead x5-copy">Он вёл большую часть операционных процессов и пользовался сервисом чаще самого заказчика.</p></div></div></div>
 </section>
 
-<section class="case-section" id="discovery" data-case-section data-nav-anchor="discovery">
-<div class="case-block case-block--section-start"><p class="case-section__label">Discovery</p><h2 class="case-heading">Провёл брифинг с заказчиком, выделил Jobs to Be Done и построил CJM</h2>
-<div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Этап</th><th scope="col">Что сделал</th></tr></thead><tbody>
+<section class="case-section" id="discovery" data-case-section="" data-nav-anchor="discovery">
+<div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Discovery</p><h2 class="case-heading">Провёл брифинг с заказчиком, выделил Jobs to Be Done и построил CJM</h2></div>
+<div class="semantic-block__body"><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Этап</th><th scope="col">Что сделал</th></tr></thead><tbody>
 <tr><td><strong>Брифинг</strong></td><td>Уточнил причины недовольства заказчика и собрал обратную связь о проблемах платформы.</td></tr>
 <tr><td><strong>Jobs to Be Done</strong></td><td>Декомпозировал работу бизнес-ассистента на ключевые задачи и сопоставил их с возможностями платформы.</td></tr>
 <tr><td><strong>CJM / AS-IS</strong></td><td>Прошёл пользовательские сценарии и выявил проблемные места, повторяющиеся действия и недостающие возможности.</td></tr>
 <tr><td><strong>Анализ результатов</strong></td><td>Сверил наблюдения с обратной связью бизнес-ассистента и определил направления доработки.</td></tr>
-</tbody></table></div></div>
+</tbody></table></div></div></div></div>
 </section>
 
-<section class="case-section" id="priorities" data-case-section data-nav-anchor="priorities">
-<div class="case-block case-block--section-start"><p class="case-section__label">Приоритизация</p><h2 class="case-heading">Расставил приоритеты разработки по влиянию на работу пользователей</h2>
-<div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table "><colgroup><col style="width:39%"><col style="width:61%"></colgroup><thead><tr><th scope="col">Приоритет</th><th scope="col">Обоснование</th></tr></thead><tbody>
+<section class="case-section" id="priorities" data-case-section="" data-nav-anchor="priorities">
+<div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Приоритизация</p><h2 class="case-heading">Расставил приоритеты разработки по влиянию на работу пользователей</h2></div>
+<div class="semantic-block__body"><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table "><colgroup><col style="width:39%"><col style="width:61%"></colgroup><thead><tr><th scope="col">Приоритет</th><th scope="col">Обоснование</th></tr></thead><tbody>
 <tr><td><strong>1. Доработка ключевых рабочих сценариев</strong></td><td>Устранить проблемы в существующих функциях, которыми бизнес-ассистент пользуется в основной работе.</td></tr>
 <tr><td><strong>2. Недостающие рабочие функции</strong></td><td>Закрыть задачи, для выполнения которых пользователям приходилось обращаться к сторонним сервисам.</td></tr>
 <tr><td><strong>3. Личные функции заказчика</strong></td><td>Расширить возможности платформы для личных потребностей, не влияющих на основные рабочие процессы.</td></tr>
 <tr><td><strong>4. Дизайн-система</strong></td><td>Систематизировать интерфейс и визуальные правила после проработки приоритетных сценариев.</td></tr>
-</tbody></table></div></div>
+</tbody></table></div></div></div></div>
 </section>
 
-<section class="case-section" id="calendar" data-case-section data-nav-anchor="calendar">
-<div class="case-block case-block--section-start"><p class="case-section__label">Раздел беклог</p><h2 class="case-heading">Снизил риски утечки рабочих данных, создав альтернативу стороннему таск-трекеру</h2></div>
-<div class="case-block"><p class="case-lead x5-copy">В ходе брифинга выделил 3 сценария управления задачами:</p>
-<div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Сценарий</th><th scope="col">Потребность</th></tr></thead><tbody>
+<section class="case-section" id="calendar" data-case-section="" data-nav-anchor="calendar">
+<div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Раздел беклог</p><h2 class="case-heading">Снизил риски утечки рабочих данных, создав альтернативу стороннему таск-трекеру</h2></div><div class="semantic-block__body"><p class="case-lead x5-copy">В ходе брифинга выделил 3 сценария управления задачами:</p><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Сценарий</th><th scope="col">Потребность</th></tr></thead><tbody>
 <tr><td><strong>Личные задачи</strong></td><td>Планировать личные дела и контролировать их выполнение.</td></tr>
 <tr><td><strong>Рабочие задачи</strong></td><td>Управлять рабочими поручениями и сроками.</td></tr>
 <tr><td><strong>Задачи для персонала</strong></td><td>Ставить поручения сотрудникам и отслеживать их выполнение.</td></tr>
-</tbody></table></div></div>
-<div class="case-block"><p class="case-lead x5-copy">Заказчик использовал Todoist для планирования и контроля задач. Выявил 2 ключевые проблемы:</p>
+</tbody></table></div></div></div><div class="case-block"><p class="case-lead x5-copy">Заказчик использовал Todoist для планирования и контроля задач. Выявил 2 ключевые проблемы:</p>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Проблема</th><th scope="col">Описание</th></tr></thead><tbody>
 <tr><td><strong>Конфиденциальность</strong></td><td>Личные и рабочие данные хранились за пределами собственной платформы.</td></tr>
 <tr><td><strong>Разрозненность процессов</strong></td><td>Для управления задачами приходилось использовать отдельный сервис.</td></tr>
 </tbody></table></div>
 <p class="case-lead x5-copy">Задача свелась к переносу управления задачами в собственную платформу с сохранением только востребованных функций.</p>
-<p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">Рассмотрел 2 варианта перехода: синхронизацию существующих задач с Todoist или создание задач заново. По решению заказчика от синхронизации отказались.</span></p></div>
-<div class="case-block"><p class="case-lead x5-copy">Для определения необходимой функциональности применил Jobs to Be Done:</p>
+</div><div class="case-block case-block--conclusion"><p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">Рассмотрел 2 варианта перехода: синхронизацию существующих задач с Todoist или создание задач заново. По решению заказчика от синхронизации отказались.</span></p></div><div class="case-block"><p class="case-lead x5-copy">Для определения необходимой функциональности применил Jobs to Be Done:</p>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Jobs to Be Done</th><th scope="col">Что предусмотрел</th></tr></thead><tbody>
 <tr><td><strong>Разделять задачи по назначению</strong></td><td>Личные, рабочие задачи и поручения персоналу.</td></tr>
 <tr><td><strong>Создавать задачи без даты</strong></td><td>Отдельную область «Без даты» для незапланированных задач.</td></tr>
@@ -351,65 +306,53 @@ body.core-page.core-tracker2-page .case-block > .case-lead + .x5-conclusion { ma
 <tr><td><strong>Быстро менять сроки</strong></td><td>Drag-and-drop карточек между датами календаря.</td></tr>
 <tr><td><strong>Контролировать выполнение</strong></td><td>Недельный календарь и переключение «Мои / Наблюдаю».</td></tr>
 </tbody></table></div>
-<p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">Спроектировал календарь бэклога, закрывающий 5 выявленных Jobs to Be Done, без переноса избыточной функциональности Todoist.</span></p>
-<div class="echo-desktop-gallery echo2-gallery--pair core-tracker-task-gallery" aria-label="Календарь задач с поручениями в CORE Tracker">
-  <div class="echo-desktop-gallery__item">
-    <img class="echo-desktop-gallery__image"
-      src="../assets/core-tracker2-backlog-calendar-2048w.webp"
-      srcset="../assets/core-tracker2-backlog-calendar-1024w.webp 1024w, ../assets/core-tracker2-backlog-calendar-2048w.webp 2048w, ../assets/core-tracker2-backlog-calendar-3022w.webp 3022w"
-      sizes="calc(100vw - 48px)"
-      width="3022" height="1644" alt="Календарь задач с поручениями в CORE Tracker" loading="lazy" decoding="async" />
-  </div>
-</div></div>
-</section>
 
-<section class="case-section" id="scenario-overview" data-case-section data-nav-anchor="scenario-overview">
-<div class="case-block case-block--section-start"><p class="case-section__label">Раздел задач</p><h2 class="case-heading">Начал с ключевого рабочего сценария — сократил количество кликов при создании связанных задач на <span class="core-tracker-result-metric">43<span class="core-tracker-result-percent">%</span></span></h2>
-<p class="case-lead x5-copy">По итогам брифинга определил удобный для бизнес-ассистента порядок работы с поручениями:</p>
-<div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:12%"><col style="width:88%"></colgroup><thead><tr><th scope="col">Шаг</th><th scope="col">Действие</th></tr></thead><tbody>
+</div><div class="case-block case-block--conclusion"><p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">Спроектировал календарь бэклога, закрывающий 5 выявленных Jobs to Be Done, без переноса избыточной функциональности Todoist.</span></p></div></div>
+
+
+
+<div class="case-block case-block--visual"><div class="echo-desktop-gallery echo2-gallery--pair core-tracker-task-gallery" aria-label="Календарь задач с поручениями в CORE Tracker">
+  <div class="echo-desktop-gallery__item">
+    <img class="echo-desktop-gallery__image" src="../assets/core-tracker2-backlog-calendar-2048w.webp" srcset="../assets/core-tracker2-backlog-calendar-1024w.webp 1024w, ../assets/core-tracker2-backlog-calendar-2048w.webp 2048w, ../assets/core-tracker2-backlog-calendar-3022w.webp 3022w" sizes="calc(100vw - 48px)" width="3022" height="1644" alt="Календарь задач с поручениями в CORE Tracker" loading="lazy" decoding="async">
+  </div>
+</div></div></section>
+
+<section class="case-section" id="scenario-overview" data-case-section="" data-nav-anchor="scenario-overview">
+<div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Раздел задач</p><h2 class="case-heading">Начал с ключевого рабочего сценария — сократил количество кликов при создании связанных задач на <span class="core-tracker-result-metric">43<span class="core-tracker-result-percent">%</span></span></h2></div>
+<div class="semantic-block__body"><p class="case-lead x5-copy">По итогам брифинга определил удобный для бизнес-ассистента порядок работы с поручениями:</p><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:12%"><col style="width:88%"></colgroup><thead><tr><th scope="col">Шаг</th><th scope="col">Действие</th></tr></thead><tbody>
 <tr><td><strong>1</strong></td><td>Обсудить поручения на созвоне с заказчиком.</td></tr>
 <tr><td><strong>2</strong></td><td>Сразу после созвона выстроить структуру связанных задач, пока договорённости свежи в памяти.</td></tr>
 <tr><td><strong>3</strong></td><td>Заполнить детали задач позднее, при необходимости — в другой день.</td></tr>
 </tbody></table></div></div>
-<div class="case-block"><p class="case-lead x5-copy">Однако существующий интерфейс не поддерживал этот порядок и требовал дополнительных действий:</p>
+</div><div class="case-block"><p class="case-lead x5-copy">Однако существующий интерфейс не поддерживал этот порядок и требовал дополнительных действий:</p>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:12%"><col style="width:88%"></colgroup><thead><tr><th scope="col">Шаг</th><th scope="col">Действие и проблема</th></tr></thead><tbody>
 <tr><td><strong>1</strong></td><td>Создать каждую задачу отдельно, повторяя заполнение формы.</td></tr>
 <tr><td><strong>2</strong></td><td>Найти ранее созданную задачу, чтобы открыть её карточку.</td></tr>
 <tr><td><strong>3</strong></td><td>Настроить связи между задачами отдельно от их создания.</td></tr>
 <tr><td><strong>4</strong></td><td>Переходить между карточками, поскольку общая иерархия задач не отображалась.</td></tr>
-</tbody></table></div></div>
-<div class="case-block"><p class="case-lead x5-copy">В результате переработки сценария удалось устранить выявленные проблемы:</p>
+</tbody></table></div></div><div class="case-block"><p class="case-lead x5-copy">В результате переработки сценария удалось устранить выявленные проблемы:</p>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Результат</th><th scope="col">Что изменилось</th></tr></thead><tbody>
 <tr><td><strong>Положительная обратная связь</strong></td><td>Заказчик и бизнес-ассистент положительно оценили обновлённый сценарий работы с задачами.</td></tr>
 <tr><td><strong>Прозрачная иерархия задач</strong></td><td>Связи между задачами стали наглядными, появилась быстрая навигация по всей структуре поручений.</td></tr>
 <tr><td><strong>Меньше действий</strong></td><td><span class="case-conclusion-mark">Сократил количество кликов при создании связанных задач на 43% — с 7 до 4.</span></td></tr>
 </tbody></table></div>
-<div class="echo-desktop-gallery echo2-gallery--pair core-tracker-task-gallery" aria-label="Календарь задач и карточка связанных поручений CORE Tracker">
-  <div class="echo-desktop-gallery__item">
-    <img class="echo-desktop-gallery__image"
-      src="../assets/core-tracker2-backlog-calendar-2048w.webp"
-      srcset="../assets/core-tracker2-backlog-calendar-1024w.webp 1024w, ../assets/core-tracker2-backlog-calendar-2048w.webp 2048w, ../assets/core-tracker2-backlog-calendar-3022w.webp 3022w"
-      sizes="calc(100vw - 48px)"
-      width="3022" height="1644" alt="Календарь задач с поручениями в CORE Tracker" loading="lazy" decoding="async" />
-  </div>
-  <div class="echo-desktop-gallery__item">
-    <img class="echo-desktop-gallery__image"
-      src="../assets/core-tracker2-task-links-2048w.webp"
-      srcset="../assets/core-tracker2-task-links-1024w.webp 1024w, ../assets/core-tracker2-task-links-2048w.webp 2048w, ../assets/core-tracker2-task-links-3022w.webp 3022w"
-      sizes="calc(100vw - 48px)"
-      width="3022" height="1644" alt="Карточка задачи с деревом связанных поручений в CORE Tracker" loading="lazy" decoding="async" />
-  </div>
 </div></div>
-</section>
 
-<section class="case-section" id="notes" data-case-section data-nav-anchor="notes">
-<div class="case-block case-block--section-start"><p class="case-section__label">Раздел заметки</p><h2 class="case-heading">Снизил риски утечки конфиденциальных данных, запустив собственный модуль заметок</h2></div>
-<div class="case-block"><p class="case-lead x5-copy">В ходе брифинга выделил 2 сценария использования заметок:</p>
-<div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Сценарий</th><th scope="col">Потребность</th></tr></thead><tbody>
+
+<div class="case-block case-block--visual"><div class="echo-desktop-gallery echo2-gallery--pair core-tracker-task-gallery" aria-label="Календарь задач и карточка связанных поручений CORE Tracker">
+  <div class="echo-desktop-gallery__item">
+    <img class="echo-desktop-gallery__image" src="../assets/core-tracker2-backlog-calendar-2048w.webp" srcset="../assets/core-tracker2-backlog-calendar-1024w.webp 1024w, ../assets/core-tracker2-backlog-calendar-2048w.webp 2048w, ../assets/core-tracker2-backlog-calendar-3022w.webp 3022w" sizes="calc(100vw - 48px)" width="3022" height="1644" alt="Календарь задач с поручениями в CORE Tracker" loading="lazy" decoding="async">
+  </div>
+  <div class="echo-desktop-gallery__item">
+    <img class="echo-desktop-gallery__image" src="../assets/core-tracker2-task-links-2048w.webp" srcset="../assets/core-tracker2-task-links-1024w.webp 1024w, ../assets/core-tracker2-task-links-2048w.webp 2048w, ../assets/core-tracker2-task-links-3022w.webp 3022w" sizes="calc(100vw - 48px)" width="3022" height="1644" alt="Карточка задачи с деревом связанных поручений в CORE Tracker" loading="lazy" decoding="async">
+  </div>
+</div></div></section>
+
+<section class="case-section" id="notes" data-case-section="" data-nav-anchor="notes">
+<div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Раздел заметки</p><h2 class="case-heading">Снизил риски утечки конфиденциальных данных, запустив собственный модуль заметок</h2></div><div class="semantic-block__body"><p class="case-lead x5-copy">В ходе брифинга выделил 2 сценария использования заметок:</p><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Сценарий</th><th scope="col">Потребность</th></tr></thead><tbody>
 <tr><td><strong>Личные заметки</strong></td><td>Сохранять личную и рабочую информацию независимо от задач.</td></tr>
 <tr><td><strong>Заметки к задачам</strong></td><td>Фиксировать рабочий контекст и связывать его с конкретными поручениями.</td></tr>
-</tbody></table></div></div>
-<div class="case-block"><p class="case-lead x5-copy">Восстановил AS-IS для обоих сценариев:</p>
+</tbody></table></div></div></div><div class="case-block"><p class="case-lead x5-copy">Восстановил AS-IS для обоих сценариев:</p>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:8%"><col style="width:60%"></colgroup><thead><tr><th scope="col">Сценарий</th><th scope="col">Шаг</th><th scope="col">Действие</th></tr></thead><tbody>
 <tr><td rowspan="2"><strong>Личные заметки</strong></td><td>1</td><td>Создавал запись в системных «Заметках» iPhone.</td></tr>
 <tr><td>2</td><td>Хранил, просматривал и редактировал запись в стороннем приложении.</td></tr>
@@ -417,14 +360,12 @@ body.core-page.core-tracker2-page .case-block > .case-lead + .x5-conclusion { ma
 <tr><td>2</td><td>Находил нужную запись на телефоне или компьютере и копировал содержимое.</td></tr>
 <tr><td>3</td><td>Открывал карточку задачи в платформе и вручную вставлял текст.</td></tr>
 </tbody></table></div>
-<p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">По итогам анализа разделил решение на 2 задачи: создание отдельного модуля заметок и возможность прикреплять заметки к поручениям в разделе задач.</span></p></div>
-<div class="case-block"><p class="case-lead x5-copy">Выявил 3 ключевые проблемы существующего сценария:</p>
+</div><div class="case-block case-block--conclusion"><p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">По итогам анализа разделил решение на 2 задачи: создание отдельного модуля заметок и возможность прикреплять заметки к поручениям в разделе задач.</span></p></div><div class="case-block"><p class="case-lead x5-copy">Выявил 3 ключевые проблемы существующего сценария:</p>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Проблема</th><th scope="col">Описание</th></tr></thead><tbody>
 <tr><td><strong>Конфиденциальность</strong></td><td>Личная и деловая информация хранилась за пределами собственной платформы.</td></tr>
 <tr><td><strong>Отсутствие связи с задачами</strong></td><td>Заметку нельзя было прикрепить как самостоятельный документ — только скопировать текст в ограниченное поле.</td></tr>
 <tr><td><strong>Лишние действия</strong></td><td>Для переноса информации приходилось переключаться между приложениями и вручную копировать записи.</td></tr>
-</tbody></table></div></div>
-<div class="case-block"><p class="case-lead x5-copy">В ходе брифинга выделил Jobs to Be Done и определил функциональность нового модуля:</p>
+</tbody></table></div></div><div class="case-block"><p class="case-lead x5-copy">В ходе брифинга выделил Jobs to Be Done и определил функциональность нового модуля:</p>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Jobs to Be Done</th><th scope="col">Что предусмотрел</th></tr></thead><tbody>
 <tr><td><strong>Систематизировать информацию</strong></td><td>Папки и теги для группировки заметок.</td></tr>
 <tr><td><strong>Быстро фиксировать информацию</strong></td><td>Текстовый и голосовой ввод через микрофон.</td></tr>
@@ -433,35 +374,31 @@ body.core-page.core-tracker2-page .case-block > .case-lead + .x5-conclusion { ma
 <tr><td><strong>Сохранять контекст задач</strong></td><td>Привязку заметок к конкретным поручениям.</td></tr>
 <tr><td><strong>Управлять доступом</strong></td><td>Личные и общие заметки с настройкой прав доступа.</td></tr>
 </tbody></table></div>
-<p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">Предусмотрел импорт существующих заметок из сторонних сервисов. После обсуждения заказчик отказался от этой функции в пользу постепенного перехода на новый модуль.</span></p></div>
-<div class="case-block"><p class="case-lead x5-copy">Уже в 1-й итерации запустили модуль, закрыв все 6 выявленных Jobs to Be Done.</p>
-<div class="echo-desktop-gallery echo2-gallery--pair core-tracker-task-gallery" aria-label="Интерфейс модуля заметок CORE Tracker">
-  <div class="echo-desktop-gallery__item">
-    <img class="echo-desktop-gallery__image"
-      src="../assets/core-tracker2-notes-screen-2048w.webp?v=notes3k"
-      srcset="../assets/core-tracker2-notes-screen-1024w.webp?v=notes3k 1024w, ../assets/core-tracker2-notes-screen-2048w.webp?v=notes3k 2048w, ../assets/core-tracker2-notes-screen-3022w.webp?v=notes3k 3022w"
-      sizes="calc(100vw - 48px)"
-      width="3022" height="1644" alt="Интерфейс заметок CORE Tracker: навигация, список заметок и редактор" loading="lazy" decoding="async" />
-  </div>
+</div><div class="case-block case-block--conclusion"><p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">Предусмотрел импорт существующих заметок из сторонних сервисов. После обсуждения заказчик отказался от этой функции в пользу постепенного перехода на новый модуль.</span></p></div><div class="case-block"><p class="case-lead x5-copy">Уже в 1-й итерации запустили модуль, закрыв все 6 выявленных Jobs to Be Done.</p>
 </div></div>
-</section>
 
-<section class="case-section" id="design-system" data-case-section data-nav-anchor="design-system">
-<div class="case-block case-block--section-start"><p class="case-section__label">Дизайн-система</p><h2 class="case-heading">Устранил накопленный UI-долг и систематизировал интерфейс без полного редизайна</h2></div>
-<div class="case-block"><p class="case-lead x5-copy">Проанализировал процесс разработки платформы и выделил 3 особенности проекта:</p>
-<div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Вводные условия</th><th scope="col">Описание</th></tr></thead><tbody>
+
+
+
+
+<div class="case-block case-block--visual"><div class="echo-desktop-gallery echo2-gallery--pair core-tracker-task-gallery" aria-label="Интерфейс модуля заметок CORE Tracker">
+  <div class="echo-desktop-gallery__item">
+    <img class="echo-desktop-gallery__image" src="../assets/core-tracker2-notes-screen-2048w.webp?v=notes3k" srcset="../assets/core-tracker2-notes-screen-1024w.webp?v=notes3k 1024w, ../assets/core-tracker2-notes-screen-2048w.webp?v=notes3k 2048w, ../assets/core-tracker2-notes-screen-3022w.webp?v=notes3k 3022w" sizes="calc(100vw - 48px)" width="3022" height="1644" alt="Интерфейс заметок CORE Tracker: навигация, список заметок и редактор" loading="lazy" decoding="async">
+  </div>
+</div></div></section>
+
+<section class="case-section" id="design-system" data-case-section="" data-nav-anchor="design-system">
+<div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Дизайн-система</p><h2 class="case-heading">Устранил накопленный UI-долг и систематизировал интерфейс без полного редизайна</h2></div><div class="semantic-block__body"><p class="case-lead x5-copy">Проанализировал процесс разработки платформы и выделил 3 особенности проекта:</p><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Вводные условия</th><th scope="col">Описание</th></tr></thead><tbody>
 <tr><td><strong>Стек</strong></td><td>Claude</td></tr>
 <tr><td><strong>Команда</strong></td><td>Программисты, около 1 года без дизайнера</td></tr>
 <tr><td><strong>Макеты</strong></td><td>Отсутствовали, интерфейс создавался в коде</td></tr>
-</tbody></table></div></div>
-<div class="case-block"><p class="case-lead x5-copy">С помощью AI провёл аудит существующей дизайн-системы и выявил 3 системные проблемы:</p>
+</tbody></table></div></div></div><div class="case-block"><p class="case-lead x5-copy">С помощью AI провёл аудит существующей дизайн-системы и выявил 3 системные проблемы:</p>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Проблема</th><th scope="col">Причина</th></tr></thead><tbody>
 <tr><td><strong>Дубликаты компонентов</strong></td><td>В коде накопилось множество визуально схожих компонентов с разной реализацией.</td></tr>
 <tr><td><strong>Локальные стили</strong></td><td>Claude создавал новые компоненты вместо переиспользования существующих.</td></tr>
 <tr><td><strong>Отсутствие правил для AI</strong></td><td>Разработчики передавали референсы без указаний использовать компоненты дизайн-системы.</td></tr>
 </tbody></table></div>
-<p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">Заказчик пользовался платформой около года. Чтобы сохранить привычный интерфейс и избежать длительных согласований, отказался от полного редизайна в пользу систематизации существующих решений.</span></p></div>
-<div class="case-block"><p class="case-lead x5-copy">На основе аудита определил 6 этапов работы:</p>
+</div><div class="case-block case-block--conclusion"><p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">Заказчик пользовался платформой около года. Чтобы сохранить привычный интерфейс и избежать длительных согласований, отказался от полного редизайна в пользу систематизации существующих решений.</span></p></div><div class="case-block"><p class="case-lead x5-copy">На основе аудита определил 6 этапов работы:</p>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Этап</th><th scope="col">Что сделал</th></tr></thead><tbody>
 <tr><td><strong>Принципы системы</strong></td><td>Систематизировал визуальные правила и зафиксировал их в Markdown.</td></tr>
 <tr><td><strong>Согласование визуала</strong></td><td>Собрал концепт одного экрана в Figma и согласовал с заказчиком.</td></tr>
@@ -469,14 +406,17 @@ body.core-page.core-tracker2-page .case-block > .case-lead + .x5-conclusion { ma
 <tr><td><strong>Консолидация компонентов</strong></td><td>Объединил дубликаты в родительские компоненты с вариантами.</td></tr>
 <tr><td><strong>Правила для Claude</strong></td><td>Создал Markdown-инструкции по переиспользованию компонентов и соблюдению дизайн-системы.</td></tr>
 <tr><td><strong>Передача разработчикам</strong></td><td>Выделил изменения, требующие фронтенд-рефакторинга, и передал команде.</td></tr>
-</tbody></table></div></div>
-<div class="case-block"><p class="case-lead x5-copy">В результате систематизации дизайн-системы удалось:</p>
+</tbody></table></div></div><div class="case-block"><p class="case-lead x5-copy">В результате систематизации дизайн-системы удалось:</p>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Результат</th><th scope="col">Что изменилось</th></tr></thead><tbody>
 <tr><td><strong>Сохранение привычного интерфейса</strong></td><td>Обошёлся без полного редизайна и нарушения существующих сценариев.</td></tr>
 <tr><td><strong>Единая компонентная база</strong></td><td>Устранил дубликаты и объединил схожие компоненты в варианты.</td></tr>
 <tr><td><strong>Минимизация технических рисков</strong></td><td>Внёс точечные изменения без разрушения кодовой базы, сложный рефакторинг передал разработчикам.</td></tr>
 <tr><td><strong>Контроль AI-разработки</strong></td><td><span class="case-conclusion-mark">Зафиксировал правила для Claude, помогающие предотвращать появление новых дубликатов и локальных стилей.</span></td></tr>
-</tbody></table></div></div>
+</tbody></table></div></div></div>
+
+
+
+
 </section>
 </div>
 <nav class="core-nav" aria-label="Разделы кейса" aria-hidden="true" inert>
