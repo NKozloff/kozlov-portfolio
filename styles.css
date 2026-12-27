@@ -255,7 +255,8 @@ a:focus-visible {
   position: relative;
   min-width: 0;
   height: 100%;
-  margin: 0;
+  margin: 0 var(--page-space) 0 0;
+  border-radius: 12px;
   overflow: hidden;
   background: #77716d;
 }
@@ -2392,12 +2393,6 @@ a:focus-visible {
 }
 
 
-/* v255: homepage self-presentation uses the same visual pattern as case video teasers. */
-.hero__video-presentation {
-  margin-top: auto;
-}
-
-
 /* v259: compact contact row with blinking availability dot and socials tooltip. */
 .bio__contacts--inline {
   display: flex;
@@ -2844,116 +2839,6 @@ a:focus-visible {
   font-size: var(--text-size);
   font-weight: 400;
   line-height: 1.5;
-}
-
-
-/* v312: homepage self-presentation opens in a medium-size modal video player. */
-.hero__video-presentation {
-  appearance: none;
-  display: block;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.hero__video-presentation .core-intro__video-copy,
-.hero__video-presentation .core-intro__video-title {
-  display: block;
-}
-
-.presentation-open {
-  overflow: hidden;
-}
-
-.presentation-modal {
-  width: min(820px, calc(100vw - 96px));
-  max-width: none;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-  background: #111111;
-  overflow: visible;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
-}
-
-.presentation-modal::backdrop {
-  background: rgba(0, 0, 0, 0.62);
-}
-
-.presentation-modal__frame {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  border-radius: inherit;
-  background: #111111;
-}
-
-.presentation-modal__video {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: calc(100vh - 96px);
-  aspect-ratio: 3 / 2;
-  object-fit: contain;
-  background: #111111;
-}
-
-.presentation-modal__close {
-  position: absolute;
-  z-index: 2;
-  top: 12px;
-  right: 12px;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0 0 2px;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: #111111;
-  font-family: Arial, sans-serif;
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1;
-  cursor: pointer;
-}
-
-@media (max-width: 900px) {
-  .presentation-modal {
-    width: calc(100vw - 32px);
-  }
-
-  .presentation-modal__video {
-    max-height: calc(100vh - 48px);
-  }
-}
-
-
-/* v314: play icon in the self-presentation teaser and larger close button in the modal. */
-.hero__video-presentation .core-intro__video-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.core-intro__video-play {
-  display: inline-block;
-  flex: 0 0 auto;
-  color: #111111;
-}
-
-.presentation-modal__close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 45px;
-  height: 45px;
-  padding: 0;
-  font-size: 30px;
 }
 
 
