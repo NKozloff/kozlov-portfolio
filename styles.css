@@ -171,8 +171,13 @@ html.is-ready .site-loader {
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  height: 100svh;
-  min-height: 720px;
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--case-card-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(100svh - 24px);
+  min-height: calc(100dvh - 24px);
+  padding: var(--page-padding);
   border-radius: var(--card-radius);
   background: #ffffff;
   overflow: hidden;
@@ -183,7 +188,7 @@ html.is-ready .site-loader {
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
-  padding: var(--page-space);
+  padding: var(--page-padding) 0 var(--page-padding) var(--page-padding);
 }
 
 .hero__top {
@@ -262,15 +267,20 @@ a:focus-visible {
 
 .hero__portrait {
   position: relative;
-  min-width: 0;
+  width: 100%;
   height: 100%;
-  margin: 0 var(--page-space) 0 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
   border-radius: 12px;
   overflow: hidden;
   background: #77716d;
 }
 
 .hero__portrait img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -911,10 +921,6 @@ a:focus-visible {
 }
 
 @media (min-width: 1024px) and (max-height: 760px) {
-  .hero {
-    min-height: 640px;
-  }
-
   .hero__top {
     gap: 1.866667rem;
   }
