@@ -1920,9 +1920,6 @@ body:not(.case-page) .core-intro__media {
 
 .core-intro__phone-video {
   position: absolute;
-  left: 5.813953%;
-  top: 41.796875%;
-  width: 88.372093%;
   aspect-ratio: 1 / 1;
   display: block;
   object-fit: cover;
@@ -1930,11 +1927,22 @@ body:not(.case-page) .core-intro__media {
     brightness(0.94)
     contrast(1.10);
   pointer-events: none;
-  transform: translateY(11.2%);
 }
 
+/* Legacy archive geometry. */
 body:not(.case-page) .core-intro__phone-video {
+  left: 5.813953%;
+  top: 41.796875%;
+  width: 88.372093%;
   transform: translateY(26px);
+}
+
+/* Active Case Hero video: +10px square size, +30px net vertical shift, centered. */
+.hero-card__media--mobile .core-intro__phone-video {
+  left: 50%;
+  top: calc(41.796875% + 28.88px);
+  width: calc(88.372093% + 10px);
+  transform: translateX(-50%) translateY(11.2%);
 }
 
 /* v118: white page, structural dividers, softer table descriptors */
