@@ -464,20 +464,17 @@ a:focus-visible {
   transform: translateY(11.2%);
 }
 
-/* X5 keeps its existing cover background and placement. */
+/* X5 cover image fills the shared Cover. */
 .case-card__cover--x5 {
-  justify-content: flex-start;
-  padding-left: 11%;
-  background: #f4f4f4;
+  padding: 0;
 }
 
 .case-card__cover--x5 img {
-  width: auto;
-  height: 80%;
+  width: 100%;
+  height: 100%;
   max-width: none;
-  flex: 0 0 auto;
-  object-fit: contain;
-  object-position: right center;
+  object-fit: cover;
+  object-position: center;
 }
 
 .case-card__content {
