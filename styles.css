@@ -4727,3 +4727,59 @@ a.core-intro__project-link {
 .site-cursor :where(a, button, label) :where(p, h1, h2, h3, h4, h5, h6, li, span) {
   cursor: inherit;
 }
+
+/* v454 — circular «Открыть» cursor for homepage Case Cards. */
+@property --case-card-cursor-scale {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.home-page .case-card-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #1b1b1b;
+  color: #ffffff;
+  font-family: var(--p1-font-family);
+  font-size: var(--p1-font-size);
+  font-weight: var(--p1-font-weight);
+  line-height: var(--p1-line-height);
+  letter-spacing: var(--p1-letter-spacing);
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 0 0;
+  transform: translate3d(var(--case-card-cursor-x, -200px), var(--case-card-cursor-y, -200px), 0)
+    scale(var(--case-card-cursor-scale)) translate(-50%, -50%);
+  --case-card-cursor-scale: 0;
+  transition: --case-card-cursor-scale 180ms ease-out;
+  will-change: transform;
+}
+
+.home-page .case-card-cursor.is-visible {
+  --case-card-cursor-scale: 1;
+}
+
+.site-cursor.is-card-cursor-active .home-page .projects-list > .case-card,
+.site-cursor.is-card-cursor-active .home-page .projects-list > .case-card * {
+  cursor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .case-card-cursor {
+    transition: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .home-page .case-card-cursor {
+    display: none;
+  }
+}
