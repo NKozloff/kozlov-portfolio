@@ -519,6 +519,52 @@ a:focus-visible {
   align-self: start;
 }
 
+.case-card__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  align-self: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.case-card__header .case-card__client {
+  align-self: center;
+}
+
+.ai-project-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--p1-font-size);
+}
+
+.ai-project-label__icon {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  height: 1em;
+}
+
+.ai-project-label__text {
+  color: transparent;
+  font-family: var(--p1-font-family);
+  font-size: var(--p1-font-size);
+  font-weight: var(--p1-font-weight);
+  line-height: var(--p1-line-height);
+  letter-spacing: var(--p1-letter-spacing);
+  background: linear-gradient(90deg, #e02893 0%, #000000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .case-card__year {
   align-self: end;
 }
