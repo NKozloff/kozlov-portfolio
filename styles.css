@@ -341,10 +341,16 @@ a:focus-visible {
   --case-card-media-width: 500px;
 }
 
-.case-card__cover--core-tracker img,
-.case-card__cover--echo img {
+.case-card__cover--core-tracker img {
   width: min(var(--case-card-media-width), 100%);
   height: auto;
+}
+
+.case-card__cover--echo img {
+  width: auto;
+  height: auto;
+  max-width: min(var(--case-card-media-width), 100%);
+  max-height: 100%;
 }
 
 .case-card__cover--core .case-card__core-phone {
