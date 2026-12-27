@@ -70,6 +70,7 @@
   --case-padding-body: var(--case-space-120);
 
   /* Homepage case catalog component geometry */
+  --projects-list-gap: 12px;
   --case-card-bg: #ffffff;
   --case-card-padding: 12px;
   --case-card-gap: 40px;
@@ -276,9 +277,11 @@ a:focus-visible {
   border-top: 1px solid #d9d9d9;
 }
 
-.portfolio__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--projects-list-gap);
+  width: 100%;
   background: #ffffff;
 }
 
@@ -287,6 +290,7 @@ a:focus-visible {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--case-card-gap);
+  box-sizing: border-box;
   width: 100%;
   height: auto;
   padding: var(--case-card-padding);
