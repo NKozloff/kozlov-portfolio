@@ -431,10 +431,26 @@ a:focus-visible {
   object-fit: contain;
 }
 
+.case-card__cover--core {
+  container-type: inline-size;
+}
+
+.case-card__core-interfaces {
+  --case-card-core-interface-height: 338px;
+  --case-card-core-interface-height: min(338px, calc((100cqw - 28px) * 1.083205));
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 28px;
+  width: fit-content;
+  height: fit-content;
+  max-width: 100%;
+}
+
 .case-card__cover--core .case-card__core-phone {
   position: relative;
   width: auto;
-  height: 338px;
+  height: var(--case-card-core-interface-height);
   aspect-ratio: 945 / 2048;
   flex: 0 0 auto;
 }
@@ -444,6 +460,15 @@ a:focus-visible {
   width: 100%;
   height: 100%;
   max-width: none;
+  object-fit: contain;
+}
+
+.case-card__cover--core .case-card__core-arabic {
+  display: block;
+  width: auto;
+  height: var(--case-card-core-interface-height);
+  max-width: none;
+  flex: 0 0 auto;
   object-fit: contain;
 }
 
