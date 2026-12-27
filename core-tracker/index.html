@@ -6,13 +6,8 @@
   <meta name="description" content="Переработка UX UI консьерж-сервиса и упрощение ключевых рабочих сценариев с помощью AI без Figma. Кейс продуктового дизайнера Никиты Козлова." />
   <title>Переосмыслил UX UI консьерж-сервиса и упростил ключевые рабочие сценарии, используя AI вместо Figma — Козлов Никита</title>
   <link rel="icon" href="../favicon.ico?v=240" sizes="any" />
-  <link rel="stylesheet" href="../styles.css?v=456-case-cards" />
+  <link rel="stylesheet" href="../styles.css?v=458-hero-card" />
 <style>
-.x5-page .core-intro__media{background:#f4f4f4}
-.x5-page .x5-intro__media{justify-content:flex-end;align-items:center;background:#f4f4f4}
-/* Match ECHO’s visible cover rectangle while keeping the X5 screenshot’s aspect ratio undistorted. */
-.x5-page .x5-intro__cover-frame{height:80%;aspect-ratio:1473 / 1425;flex:0 0 auto;overflow:hidden}
-.x5-page .x5-intro__cover-frame .x5-intro__cover-image{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:left center}
 .x5-page .case-body :is(.case-heading,.case-lead,.case-highlight,.x5-copy,.x5-table-wrap){width:min(100%,720px);max-width:720px;margin-left:auto;margin-right:auto;box-sizing:border-box}
 .x5-page .x5-copy{font:400 var(--text-size)/1.4 "Arial Portfolio",Arial,sans-serif}
 .x5-page .x5-conclusion{padding:0;background:transparent;line-height:1.4}
@@ -24,22 +19,6 @@
 .x5-page .core-nav__scenarios{position:relative}
 @media(max-width:1280px) and (min-width:1024px){.x5-page .case-section__header{gap:var(--case-gap-label)}.x5-page .case-section__header>.case-section__label{position:static;width:min(100%,720px);max-width:720px;margin:0 auto;white-space:normal}}
 @media(prefers-reduced-motion:reduce){.x5-page .core-nav{transition:none}}
-/* Match ECHO's visible cover placement: keep the screenshot at 80% height,
-   show its left edge with a 10% inset, and clip the right side. */
-.x5-page .core-tracker-intro__media {
-  justify-content: flex-start;
-  align-items: center;
-  padding-left: 10%;
-  box-sizing: border-box;
-  background: #f4f4f4;
-  border-left: 0;
-}
-.x5-page .core-tracker-intro__cover-image {
-  display:block; width:auto; height:80%; max-width:none;
-  object-fit:contain; object-position:right center; flex:0 0 auto;
-  image-rendering:auto;
-}
-
 /* Notes screenshot: same viewport-fitting, centered desktop treatment as ECHO.
    Overrides only this gallery, not the cover or other case blocks. */
 .core-page.x5-page #notes .core-tracker-notes-gallery,
@@ -221,8 +200,8 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
 </style>
 </head>
 <body class="case-page core-page core-page--condensed typography-only x5-page core-tracker2-page">
-  <main class="core-intro" id="cover">
-    <section class="core-intro__copy" aria-labelledby="tracker-title">
+  <main class="hero-card core-intro" id="cover">
+    <section class="hero-card__content core-intro__copy" aria-labelledby="tracker-title">
       <h1 class="core-intro__title" id="tracker-title">Избавил заказчика от необходимости хранить данные в 2 внешних сервисах. Привёл UI в соответствие с его ожиданиями</h1>
       <div class="core-intro__details">
         <section class="core-intro__group">
@@ -237,12 +216,10 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
       </div>
       <p class="core-intro__year">2026</p>
     </section>
-    <div class="core-intro__media core-tracker-intro__media">
+    <div class="hero-card__media core-intro__media core-tracker-intro__media">
       <img
-        class="core-tracker-intro__cover-image"
-        src="../assets/core-tracker2-notes-cover-2048w.webp?v=notes3k"
-        srcset="../assets/core-tracker2-notes-cover-1024w.webp?v=notes3k 1024w, ../assets/core-tracker2-notes-cover-2048w.webp?v=notes3k 2048w, ../assets/core-tracker2-notes-cover-3022w.webp?v=notes3k 3022w"
-        sizes="134svh"
+        class="hero-card__image core-tracker-intro__cover-image"
+        src="../assets/core-tracker2-notes-cover-3022w.webp"
         alt="Интерфейс заметок CORE Tracker с открытой заметкой On-call Guidelines"
         width="3022"
         height="1644"
