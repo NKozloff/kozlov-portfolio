@@ -302,6 +302,25 @@ a:focus-visible {
   color: var(--ink);
 }
 
+/* Homepage Case Card scroll reveal */
+.case-card-reveal-ready .case-card {
+  transform: translateY(48px);
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--case-card-reveal-delay, 0ms);
+}
+
+.case-card-reveal-ready .case-card.is-revealed {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-card-reveal-ready .case-card,
+  .case-card-reveal-ready .case-card.is-revealed {
+    transform: none;
+    transition: none;
+  }
+}
+
 .case-card__link {
   position: absolute;
   inset: 0;
