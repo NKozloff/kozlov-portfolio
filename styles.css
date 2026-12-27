@@ -1940,12 +1940,15 @@ body:not(.case-page) .core-intro__phone-video {
   transform: translateY(26px);
 }
 
-/* Active Case Hero video: +10px square size, +30px net vertical shift, centered. */
+/* Active CORE Hero video: square size proportional to the phone width, centered
+   in the free area between the text block bottom (34.1%) and Home Indicator top
+   (98.333%). Percentages keep the image and video scaling synchronously. */
 .hero-card__media--mobile .core-intro__phone-video {
   left: 50%;
-  top: calc(41.796875% + 28.88px);
-  width: calc(88.372093% + 10px);
-  transform: translateX(-50%) translateY(11.2%);
+  top: 66.216667%;
+  width: 88.372093%;
+  height: auto;
+  transform: translate(-50%, -50%);
 }
 
 /* v118: white page, structural dividers, softer table descriptors */
