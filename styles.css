@@ -202,6 +202,12 @@ html.is-ready .site-loader {
   box-sizing: border-box;
 }
 
+/* Active case Hero text column: Card Header / Result Group / Card Footer. */
+.case-page .hero-card__content {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+}
+
 .hero-card__media {
   position: relative;
   display: flex;
@@ -566,10 +572,6 @@ a:focus-visible {
   color: var(--muted);
 }
 
-.case-card__client {
-  align-self: start;
-}
-
 .case-card__header {
   display: flex;
   flex-direction: row;
@@ -616,8 +618,9 @@ a:focus-visible {
   -webkit-text-fill-color: transparent;
 }
 
-.case-card__year {
+.case-card__footer {
   align-self: end;
+  min-width: 0;
 }
 
 .case-card__result-group {
@@ -3223,8 +3226,8 @@ a.core-intro__project-link {
   text-decoration-color: currentColor !important;
 }
 
-/* v354: CORE cover — bare year at bottom of text column; no status/meta grid. */
-.core-page .core-intro__copy > .core-intro__year {
+/* Legacy archive CORE cover — bare year at bottom of text column. */
+body:not(.case-page).core-page .core-intro__copy > .core-intro__year {
   margin-top: auto;
   padding-top: 24px;
   flex-shrink: 0;
