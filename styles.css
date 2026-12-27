@@ -4667,67 +4667,6 @@ a.core-intro__project-link {
   text-align: center;
 }
 
-/* v453 — custom arrow cursor for active pages; native pointer/text cursors stay intact. */
-.site-cursor,
-.site-cursor body {
-  cursor: url("./assets/cursor-arrow.svg") 3 3, default;
-}
-
-.site-cursor :where(
-  p,
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  li,
-  dt,
-  dd,
-  blockquote,
-  figcaption,
-  td,
-  th,
-  pre,
-  code,
-  address,
-  cite,
-  q,
-  time
-) {
-  cursor: text;
-}
-
-.site-cursor :where(
-  a,
-  button,
-  [role="button"],
-  [role="radio"],
-  summary,
-  select,
-  label,
-  input[type="button"],
-  input[type="submit"],
-  input[type="reset"],
-  input[type="checkbox"],
-  input[type="radio"],
-  input[type="file"]
-) {
-  cursor: pointer;
-}
-
-.site-cursor :where(
-  input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-  textarea,
-  [contenteditable="true"]
-) {
-  cursor: text;
-}
-
-.site-cursor :where(a, button, label) :where(p, h1, h2, h3, h4, h5, h6, li, span) {
-  cursor: inherit;
-}
-
 /* v454 — circular «Открыть» cursor for homepage Case Cards. */
 @property --case-card-cursor-scale {
   syntax: "<number>";
@@ -4767,8 +4706,8 @@ a.core-intro__project-link {
   --case-card-cursor-scale: 1;
 }
 
-.site-cursor.is-card-cursor-active .home-page .projects-list > .case-card,
-.site-cursor.is-card-cursor-active .home-page .projects-list > .case-card * {
+.is-card-cursor-active .home-page .projects-list > .case-card,
+.is-card-cursor-active .home-page .projects-list > .case-card * {
   cursor: none;
 }
 
