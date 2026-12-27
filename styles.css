@@ -4667,7 +4667,7 @@ a.core-intro__project-link {
   text-align: center;
 }
 
-/* v454 — circular «Открыть» cursor for homepage Case Cards. */
+/* v457 — compact 40px case-card cursor with arrow slide. */
 @property --case-card-cursor-scale {
   syntax: "<number>";
   inherits: false;
@@ -4679,19 +4679,12 @@ a.core-intro__project-link {
   top: 0;
   left: 0;
   z-index: 2147483647;
-  display: grid;
-  place-items: center;
-  width: 110px;
-  height: 110px;
+  display: block;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: #1b1b1b;
-  color: #ffffff;
-  font-family: var(--p1-font-family);
-  font-size: var(--p1-font-size);
-  font-weight: var(--p1-font-weight);
-  line-height: var(--p1-line-height);
-  letter-spacing: var(--p1-letter-spacing);
-  text-align: center;
+  overflow: hidden;
   pointer-events: none;
   user-select: none;
   transform-origin: 0 0;
@@ -4706,6 +4699,55 @@ a.core-intro__project-link {
   --case-card-cursor-scale: 1;
 }
 
+.home-page .case-card-cursor__arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.home-page .case-card-cursor__arrow--out {
+  transform: translateX(0px);
+}
+
+.home-page .case-card-cursor__arrow--in {
+  transform: translateX(-40px);
+}
+
+.home-page .case-card-cursor.is-arrow-running .case-card-cursor__arrow--out {
+  animation: case-card-cursor-arrow-out 300ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.home-page .case-card-cursor.is-arrow-running .case-card-cursor__arrow--in {
+  animation: case-card-cursor-arrow-in 300ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes case-card-cursor-arrow-out {
+  from {
+    transform: translateX(0px);
+  }
+  to {
+    transform: translateX(40px);
+  }
+}
+
+@keyframes case-card-cursor-arrow-in {
+  from {
+    transform: translateX(-40px);
+  }
+  to {
+    transform: translateX(0px);
+  }
+}
+
 .is-card-cursor-active .home-page .projects-list > .case-card,
 .is-card-cursor-active .home-page .projects-list > .case-card * {
   cursor: none;
@@ -4714,6 +4756,10 @@ a.core-intro__project-link {
 @media (prefers-reduced-motion: reduce) {
   .home-page .case-card-cursor {
     transition: none;
+  }
+
+  .home-page .case-card-cursor .case-card-cursor__arrow {
+    animation: none !important;
   }
 }
 

@@ -19,7 +19,7 @@
     <script>
       document.documentElement.classList.add("is-loading");
     </script>
-    <link rel="stylesheet" href="styles.css?v=455-native-cursor" />
+    <link rel="stylesheet" href="styles.css?v=457-card-cursor-arrow" />
   </head>
   <body class="home-page">
     <div class="site-loader" role="status" aria-live="polite">
@@ -273,10 +273,11 @@
     </script>
 
     <div class="case-card-cursor" aria-hidden="true">
-      <span class="case-card-cursor__label">Открыть</span>
+      <img class="case-card-cursor__arrow case-card-cursor__arrow--out" src="assets/card-cursor-arrow.svg" alt="" width="20" height="20" />
+      <img class="case-card-cursor__arrow case-card-cursor__arrow--in" src="assets/card-cursor-arrow.svg" alt="" width="20" height="20" />
     </div>
 
     <script src="case-card-reveal.js?v=451-card-reveal"></script>
-    <script src="case-card-cursor.js?v=455-native-cursor"></script>
+    <script src="case-card-cursor.js?v=457-card-cursor-arrow"></script>
   </body>
 </html>

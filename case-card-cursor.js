@@ -7,8 +7,9 @@
   const CARD_SELECTOR = ".projects-list > .case-card";
   const ACTIVE_ROOT_CLASS = "is-card-cursor-active";
   const VISIBLE_CLASS = "is-visible";
+  const ARROW_RUNNING_CLASS = "is-arrow-running";
 
-  let isActive = false;
+  let activeCard = null;
   let hasPosition = false;
   let lastX = 0;
   let lastY = 0;
@@ -21,11 +22,21 @@
     cursor.style.setProperty("--case-card-cursor-y", `${y}px`);
   };
 
-  const setActive = (active) => {
-    if (active === isActive) return;
-    isActive = active;
+  const setActiveCard = (card) => {
+    if (card === activeCard) return;
+
+    activeCard = card;
+    const active = Boolean(card);
+
     root.classList.toggle(ACTIVE_ROOT_CLASS, active);
     cursor.classList.toggle(VISIBLE_CLASS, active);
+    cursor.classList.remove(ARROW_RUNNING_CLASS);
+
+    if (!active) return;
+
+    // Restart the one-shot arrow slide on every new card entry.
+    void cursor.offsetWidth;
+    cursor.classList.add(ARROW_RUNNING_CLASS);
   };
 
   const cardAt = (target) =>
@@ -33,25 +44,26 @@
 
   const refreshAtPoint = () => {
     if (!finePointer.matches || !hasPosition) {
-      setActive(false);
+      setActiveCard(null);
       return;
     }
 
     const target = document.elementFromPoint(lastX, lastY);
-    if (!cardAt(target)) {
-      setActive(false);
+    const card = cardAt(target);
+    if (!card) {
+      setActiveCard(null);
       return;
     }
 
     placeCursor(lastX, lastY);
-    setActive(true);
+    setActiveCard(card);
   };
 
   window.addEventListener(
     "pointermove",
     (event) => {
       if (event.pointerType === "touch" || !finePointer.matches) {
-        setActive(false);
+        setActiveCard(null);
         return;
       }
 
@@ -59,13 +71,14 @@
       lastY = event.clientY;
       hasPosition = true;
 
-      if (!cardAt(event.target)) {
-        setActive(false);
+      const card = cardAt(event.target);
+      if (!card) {
+        setActiveCard(null);
         return;
       }
 
       placeCursor(lastX, lastY);
-      setActive(true);
+      setActiveCard(card);
     },
     { passive: true }
   );
@@ -73,10 +86,9 @@
   window.addEventListener("scroll", refreshAtPoint, { passive: true });
   window.addEventListener("resize", refreshAtPoint, { passive: true });
 
-  const deactivate = () => setActive(false);
   const handlePointerLeave = () => {
     hasPosition = false;
-    setActive(false);
+    setActiveCard(null);
   };
 
   document.documentElement.addEventListener("pointerleave", handlePointerLeave);
@@ -86,6 +98,6 @@
   });
 
   finePointer.addEventListener?.("change", (event) => {
-    if (!event.matches) deactivate();
+    if (!event.matches) setActiveCard(null);
   });
 })();
