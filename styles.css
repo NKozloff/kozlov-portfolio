@@ -22,6 +22,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Vasek";
+  src: url("./assets/VasekItalic_0.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --ink: #101010;
@@ -169,6 +177,7 @@ html.is-ready .site-loader {
 }
 
 .hero {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
@@ -286,6 +295,36 @@ a:focus-visible {
   height: 100%;
   object-fit: cover;
   object-position: 50% 48%;
+}
+
+.job-search-status {
+  position: absolute;
+  top: 67%;
+  left: 47%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #ce2727;
+  font-family: "Vasek", cursive;
+  font-size: clamp(96px, 13.90625vw, 178px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  transform-origin: center;
+}
+
+.job-search-status__line {
+  display: block;
+}
+
+.job-search-status__line + .job-search-status__line {
+  margin-top: -0.22em;
+  margin-left: 1.067416em;
 }
 
 /* ============================================================
