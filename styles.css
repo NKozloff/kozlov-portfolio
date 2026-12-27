@@ -25,7 +25,7 @@
 :root {
   color-scheme: light;
   --ink: #101010;
-  --paper: #ffffff;
+  --paper: #f3f3f3;
   --muted: #77756f;
   --title-size: 2.786667rem;
   --text-size: 1rem;
@@ -138,7 +138,7 @@ html.is-loading body {
   z-index: 1000;
   display: none;
   place-items: center;
-  background: var(--paper);
+  background: #ffffff;
   opacity: 1;
   visibility: visible;
   transition: opacity 180ms ease, visibility 180ms ease;
@@ -273,8 +273,8 @@ a:focus-visible {
    Case Card + Achievement List/Tag
    ============================================================ */
 .portfolio {
-  background: #ffffff;
-  border-top: 1px solid #d9d9d9;
+  margin-top: 24px;
+  background: transparent;
 }
 
 .projects-list {
@@ -282,7 +282,7 @@ a:focus-visible {
   flex-direction: column;
   gap: var(--projects-list-gap);
   width: 100%;
-  background: #ffffff;
+  background: transparent;
 }
 
 .case-card {
@@ -1743,10 +1743,10 @@ a:focus-visible {
 
 /* v118: white page, structural dividers, softer table descriptors */
 
-/* Entire CORE case on white */
+/* Page surfaces follow the global paper background. */
 .core-page,
 .case-body {
-  background: #ffffff;
+  background: var(--paper);
 }
 
 /* First screen: white media half with a full-height center divider */
