@@ -30,6 +30,10 @@
   --title-size: 2.786667rem;
   --text-size: 1rem;
 
+  /* Shared page and card rules */
+  --card-radius: 12px;
+  --page-padding: 12px;
+
   /* Homepage case card typography */
   --case-card-title-font-family: "Singel Portfolio", sans-serif;
   --case-card-title-font-size: 35px;
@@ -74,7 +78,6 @@
   --case-card-bg: #ffffff;
   --case-card-padding: 12px;
   --case-card-gap: 40px;
-  --case-card-radius: 12px;
   --case-card-cover-height: 390px;
   --case-card-cover-radius: 10px;
   --case-card-cover-bg: #d1d1d1;
@@ -127,6 +130,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.home-page {
+  padding: var(--page-padding);
+}
+
 html.is-loading,
 html.is-loading body {
   overflow: hidden;
@@ -166,6 +173,8 @@ html.is-ready .site-loader {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   height: 100svh;
   min-height: 720px;
+  border-radius: var(--card-radius);
+  background: #ffffff;
   overflow: hidden;
 }
 
@@ -279,12 +288,10 @@ a:focus-visible {
 }
 
 .projects-list {
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: var(--projects-list-gap);
   width: 100%;
-  padding-inline: 12px;
   background: transparent;
 }
 
@@ -297,7 +304,7 @@ a:focus-visible {
   width: 100%;
   height: auto;
   padding: var(--case-card-padding);
-  border-radius: var(--case-card-radius);
+  border-radius: var(--card-radius);
   background: var(--case-card-bg);
   color: var(--ink);
 }
@@ -861,6 +868,10 @@ a:focus-visible {
 }
 
 @media (max-device-width: 1023px) {
+  .home-page {
+    padding: 0;
+  }
+
   .hero,
   .portfolio,
   .core-intro,
