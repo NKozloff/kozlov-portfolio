@@ -1121,14 +1121,17 @@ a:focus-visible {
   justify-content: center;
   align-items: start;
   gap: 75px;
-  width: auto;
   margin-top: 32px;
-  margin-left: calc(0px - var(--page-space));
-  margin-right: calc(0px - var(--page-space));
   padding: 144px clamp(48px, 10vw, 192px);
   background: #ffffff;
   overflow: hidden;
   box-sizing: border-box;
+}
+
+.case-scenario-gallery:not(.case-media) {
+  width: auto;
+  margin-left: calc(0px - var(--page-space));
+  margin-right: calc(0px - var(--page-space));
 }
 
 .case-scenario-gallery__image {
@@ -3313,11 +3316,16 @@ a.core-intro__project-link {
 }
 
 .core-page #scenarios .case-block--proxy-new .proxy-visual {
-  width: auto;
   min-height: clamp(340px, 42vw, 640px);
-  margin: 39.6px calc(0px - var(--page-space)) 0;
+  margin-top: 39.6px;
   background: #e6e6e6;
   box-sizing: border-box;
+}
+
+.core-page #scenarios .case-block--proxy-new .proxy-visual:not(.case-media) {
+  width: auto;
+  margin-left: calc(0px - var(--page-space));
+  margin-right: calc(0px - var(--page-space));
 }
 
 .core-page #scenarios .case-block--proxy-new .proxy-visual--flow {
@@ -3527,11 +3535,18 @@ a.core-intro__project-link {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  margin: 39.6px calc(0px - var(--page-space)) 0;
+  margin-top: 39.6px;
+  margin-bottom: 0;
   padding: 40px var(--page-space);
   background: #e6e6e6;
   color: #818181;
   text-align: center;
+}
+
+.core-page #scenarios .case-block--agreed .case-agreed-visual:not(.case-media) {
+  width: auto;
+  margin-left: calc(0px - var(--page-space));
+  margin-right: calc(0px - var(--page-space));
 }
 .core-page #scenarios .case-block--agreed .case-agreed-visual__content {
   display: flex;
@@ -3838,10 +3853,12 @@ body.core-page--condensed:not(.case-page) > .core-intro {
    Other prototype and editorial blocks keep their existing gutters. */
 .core-page #scenarios .notification-prototype-stage {
   display:flex; align-items:center; justify-content:center; background:#e6e6e6;
+  padding:var(--case-ui-top-space,clamp(24px,3.2rem,60px)) 20px; min-height:0;
+}
+.core-page #scenarios .notification-prototype-stage:not(.case-media) {
   width:auto;
   margin-left:calc(0px - var(--page-space));
   margin-right:calc(0px - var(--page-space));
-  padding:var(--case-ui-top-space,clamp(24px,3.2rem,60px)) 20px; min-height:0;
 }
 .core-page .notification-app { background:#494d32; }
 .core-page .notification-app .proxy-app__nav { border-bottom:1px solid rgba(255,255,255,.07); }
@@ -3933,9 +3950,13 @@ body.core-page--condensed:not(.case-page) > .core-intro {
 
 /* v394 — Contact QR flow: fixed 375×812 Figma scale, instant transitions. */
 .core-page #scenarios .contact-prototype-stage {
-  width:auto; margin-left:calc(0px - var(--page-space));margin-right:calc(0px - var(--page-space));
   padding:var(--case-ui-top-space,clamp(24px,3.2rem,60px)) 20px;min-height:0;background:#e6e6e6;
   display:flex;align-items:center;justify-content:center;
+}
+.core-page #scenarios .contact-prototype-stage:not(.case-media) {
+  width:auto;
+  margin-left:calc(0px - var(--page-space));
+  margin-right:calc(0px - var(--page-space));
 }
 .core-page .contact-app{background:#494d32;color:#f5f5f5;}
 .core-page .contact-app [hidden]{display:none!important;}
@@ -4675,21 +4696,17 @@ body.core-page--condensed:not(.case-page) > .core-intro {
   background: currentColor;
 }
 
-/* Image Frame — the shared container for images in case bodies.
+/* Image Frame — the shared inner layout for images in case bodies.
    The frame owns its background, equal inner padding, centering and
-   adaptive multi-image grid. The outer 48px gap is the page rhythm. */
+   adaptive multi-image grid; Case Media owns its outer card geometry. */
 .core-page .case-body .image-frame {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
   justify-items: center;
   gap: var(--image-frame-row-gap) var(--image-frame-column-gap);
-  width: auto;
-  margin: 0 calc(0px - var(--page-space)) 0;
   padding: var(--image-frame-padding);
   background: var(--image-frame-bg);
-  box-sizing: border-box;
-  overflow: hidden;
 }
 .core-page .case-body .image-frame--pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4722,6 +4739,25 @@ body.core-page--condensed:not(.case-page) > .core-intro {
   font-weight: 400;
   line-height: 1.35;
   text-align: center;
+}
+
+/* Case Media — shared rounded container for images and media visuals inside the
+   white Case Body card of active case pages. Add .case-media to a media container;
+   inner grids, padding and backgrounds stay with the media-specific classes.
+   The width and negative gutter margins compensate for the .case-section side
+   padding so the rendered width is Case Body width - 24px, with 12px insets from
+   the white card edges. Legacy full-bleed geometry remains on non-.case-media
+   containers (archives and text-only placeholders). */
+.case-page .case-body .case-media {
+  width: calc(
+    100% + var(--page-space) + var(--page-space) - var(--page-padding) - var(--page-padding)
+  );
+  margin-left: calc(var(--page-padding) - var(--page-space));
+  margin-right: calc(var(--page-padding) - var(--page-space));
+  height: auto;
+  border-radius: var(--case-card-cover-radius);
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 /* v457 — compact 40px case-card cursor with arrow slide. */
