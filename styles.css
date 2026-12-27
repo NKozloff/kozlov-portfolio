@@ -176,10 +176,11 @@ html.is-ready .site-loader {
   line-height: 1.4;
 }
 
-.hero {
+/* Shared Hero Card: homepage hero and active case heroes. */
+.hero-card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr);
   gap: var(--case-card-gap);
   box-sizing: border-box;
@@ -188,16 +189,54 @@ html.is-ready .site-loader {
   min-height: calc(100dvh - 24px);
   padding: var(--page-padding);
   border-radius: var(--card-radius);
-  background: #ffffff;
+  background: var(--case-card-bg);
   overflow: hidden;
 }
 
-.hero__info {
+.hero-card__content {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   min-width: 0;
+  height: 100%;
   padding: var(--page-padding) 0 var(--page-padding) var(--page-padding);
+  box-sizing: border-box;
+}
+
+.hero-card__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--case-card-cover-bg);
+}
+
+/* Cover media keeps its aspect ratio inside the shared rounded media frame. */
+.hero-card__image {
+  display: block;
+  flex: 0 1 auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--card-radius);
+  object-fit: contain;
+  object-position: center;
+  image-rendering: auto;
+}
+
+.hero__info {
+  justify-content: space-between;
 }
 
 .hero__top {
@@ -275,15 +314,6 @@ a:focus-visible {
 }
 
 .hero__portrait {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  border-radius: 12px;
-  overflow: hidden;
   background: #77716d;
 }
 
@@ -1149,14 +1179,6 @@ a:focus-visible {
   text-align: center;
 }
 
-/* Continuous editorial cover */
-.core-intro {
-  width: 100%;
-  padding: 24px 24px 96px;
-  background: #ffffff;
-  box-sizing: border-box;
-}
-
 .core-intro__year {
   margin: 0;
   font-size: var(--text-size);
@@ -1164,27 +1186,15 @@ a:focus-visible {
   line-height: 1.4;
 }
 
-.core-intro__copy {
-  width: 100%;
-  margin-top: 144px;
-}
-
 .core-intro__title {
-  max-width: 960px;
+  max-width: none;
   margin: 0;
   text-align: left;
   font-family: "Singel Portfolio", sans-serif;
-  font-size: 3.75rem;
+  font-size: 3rem;
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 0.95;
-}
-
-.core-intro__store {
-  margin: 24px 0 0;
-  font-size: var(--text-size);
-  font-weight: 400;
-  line-height: 1.4;
 }
 
 .core-cover-placeholder {
@@ -1202,15 +1212,17 @@ a:focus-visible {
   margin-top: calc(8rem + 1.306667rem);
 }
 
-/* v77: cover meta and larger case headings */
-.core-intro__meta {
-  display: flex;
-  align-items: baseline;
-  gap: 32px;
+/* Legacy hero rules apply only to archived case pages. */
+body:not(.case-page) .core-intro {
+  width: 100%;
+  padding: 24px 24px 96px;
+  background: #ffffff;
+  box-sizing: border-box;
 }
 
-.core-intro__store {
-  margin: 0;
+body:not(.case-page) .core-intro__copy {
+  width: 100%;
+  margin-top: 144px;
 }
 
 .case-body .case-heading {
@@ -1367,8 +1379,8 @@ a:focus-visible {
   color: #ffffff;
 }
 
-/* v89: restore the original split hero */
-.core-intro {
+/* v89: archived split hero */
+body:not(.case-page) .core-intro {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   height: 48rem;
@@ -1378,22 +1390,11 @@ a:focus-visible {
   box-sizing: border-box;
 }
 
-.core-intro__copy {
+body:not(.case-page) .core-intro__copy {
   min-width: 0;
   width: auto;
   margin-top: 0;
   padding: var(--page-space);
-}
-
-.core-intro__title {
-  max-width: none;
-  margin: 0;
-  text-align: left;
-  font-family: "Singel Portfolio", sans-serif;
-  font-size: 3rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 0.95;
 }
 
 .core-intro__details {
@@ -1408,7 +1409,7 @@ a:focus-visible {
   gap: 0.444444rem;
 }
 
-.core-intro__media {
+body:not(.case-page) .core-intro__media {
   position: relative;
   min-width: 0;
   display: flex;
@@ -1418,7 +1419,7 @@ a:focus-visible {
   overflow: hidden;
 }
 
-.core-intro__media img {
+body:not(.case-page) .core-intro__media img {
   display: block;
   width: 229px;
   height: auto;
@@ -1761,18 +1762,38 @@ a:focus-visible {
 }
 
 
-/* v105: enlarge hero phone and overlay looping animation inside the first screen */
-.core-intro__phone {
+/* v105: archived hero phone */
+body:not(.case-page) .core-intro__phone {
   position: relative;
   width: 263px;
   max-width: calc(100% - 48px);
   flex: 0 0 auto;
 }
 
-.core-intro__phone .core-intro__phone-image {
+body:not(.case-page) .core-intro__phone .core-intro__phone-image {
   display: block;
   width: 100%;
   height: auto;
+  object-fit: contain;
+}
+
+/* Active CORE hero: scale the vertical phone proportionally to the media frame. */
+.hero-card .core-intro__phone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 946 / 2048;
+  transform: translate(-50%, -50%);
+}
+
+.hero-card .core-intro__phone .core-intro__phone-image {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
@@ -1867,8 +1888,8 @@ a:focus-visible {
   bottom: 16px;
 }
 
-/* v117: hero background matches the gray table descriptors + restore animation */
-.core-intro__media {
+/* v117: archived hero background + animation */
+body:not(.case-page) .core-intro__media {
   background: #e6e6e6;
 }
 
@@ -1884,6 +1905,10 @@ a:focus-visible {
     brightness(0.94)
     contrast(1.10);
   pointer-events: none;
+  transform: translateY(11.2%);
+}
+
+body:not(.case-page) .core-intro__phone-video {
   transform: translateY(26px);
 }
 
@@ -1896,11 +1921,11 @@ a:focus-visible {
 }
 
 /* First screen: white media half with a full-height center divider */
-.core-intro {
+body:not(.case-page) .core-intro {
   border-bottom: 1px solid #dedede;
 }
 
-.core-intro__media {
+body:not(.case-page) .core-intro__media {
   background: #ffffff;
   border-left: 1px solid #dedede;
   box-sizing: border-box;
@@ -1915,7 +1940,7 @@ a:focus-visible {
 /* v119: section descriptors replace the horizontal section dividers */
 
 /* No horizontal divider lines between the hero/body sections anymore */
-.core-intro {
+body:not(.case-page) .core-intro {
   border-bottom: 0;
 }
 
@@ -2015,7 +2040,7 @@ a:focus-visible {
 }
 
 /* v122: restore the full-width bottom divider on the first screen */
-.core-intro {
+body:not(.case-page) .core-intro {
   border-bottom: 1px solid #dedede;
 }
 
@@ -2074,8 +2099,8 @@ a:focus-visible {
   display: none !important;
 }
 
-/* v126: first case screen never exceeds the visible viewport */
-.core-intro {
+/* v126: archived first case screen never exceeds the visible viewport */
+body:not(.case-page) .core-intro {
   height: min(48rem, 100svh);
 }
 
@@ -2130,8 +2155,8 @@ a:focus-visible {
 }
 
 
-/* v140: matching CORE hero media background */
-.core-intro__media {
+/* v140: matching archived CORE hero media background */
+body:not(.case-page) .core-intro__media {
   background: #f4f4f4;
 }
 
@@ -2407,8 +2432,8 @@ a:focus-visible {
 }
 
 
-/* v232: Loom video-presentation teaser at the bottom of the CORE hero copy */
-.core-intro__copy {
+/* v232: archived hero copy layout */
+body:not(.case-page) .core-intro__copy {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -2520,14 +2545,14 @@ a:focus-visible {
 }
 
 
-/* v250: ECHO case first screen — same cover treatment as the homepage preview, using the full-resolution source. */
-.echo-page .echo-intro__media {
+/* v250: archived ECHO first screen treatment. */
+body.echo-page:not(.case-page) .echo-intro__media {
   justify-content: flex-end;
   align-items: center;
   background: #f4f4f4;
 }
 
-.echo-page .echo-intro__media .echo-intro__cover-image {
+body.echo-page:not(.case-page) .echo-intro__media .echo-intro__cover-image {
   display: block;
   width: auto;
   height: 80%;
@@ -3502,9 +3527,8 @@ a.core-intro__project-link {
 }
 
 
-/* v364 — CORE: fit the opening screen to the complete desktop viewport.
-   Scope this correction to /core/ so the archived /core2/ remains unchanged. */
-.core-page--condensed > .core-intro {
+/* v364 — archived condensed pages fit the opening screen to the viewport. */
+body.core-page--condensed:not(.case-page) > .core-intro {
   height: 100vh;
   height: 100svh;
 }
@@ -4779,27 +4803,6 @@ body.core-page.case-page {
   min-height: 100vh;
   padding: var(--page-padding);
   background: var(--paper);
-}
-
-body.core-page.case-page > .core-intro {
-  width: 100%;
-  height: auto;
-  min-height: calc(100svh - 24px);
-  min-height: calc(100dvh - 24px);
-  box-sizing: border-box;
-  border-bottom: 0;
-  border-radius: var(--card-radius);
-  background: var(--case-card-bg);
-}
-
-body.core-page.case-page > .core-intro > .echo-intro__media,
-body.core-page.case-page > .core-intro > .x5-intro__media,
-body.core-page.case-page > .core-intro > .core-tracker-intro__media {
-  contain: size;
-}
-
-body.core-page.case-page > .core-intro > .echo-intro__media .echo-intro__cover-image {
-  max-width: 100%;
 }
 
 body.core-page.case-page > .case-body {
