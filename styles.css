@@ -332,7 +332,7 @@ a:focus-visible {
    Case Card + Achievement List/Tag
    ============================================================ */
 .portfolio {
-  margin-top: 24px;
+  margin-top: var(--projects-list-gap);
   background: transparent;
 }
 
