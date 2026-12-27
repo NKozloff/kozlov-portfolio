@@ -4722,3 +4722,51 @@ a.core-intro__project-link {
     display: none;
   }
 }
+
+/* v456 — shared card architecture for active case pages. */
+body.core-page.case-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--projects-list-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  padding: var(--page-padding);
+  background: var(--paper);
+}
+
+body.core-page.case-page > .core-intro {
+  width: 100%;
+  height: auto;
+  min-height: calc(100svh - 24px);
+  min-height: calc(100dvh - 24px);
+  box-sizing: border-box;
+  border-bottom: 0;
+  border-radius: var(--card-radius);
+  background: var(--case-card-bg);
+}
+
+body.core-page.case-page > .core-intro > .echo-intro__media,
+body.core-page.case-page > .core-intro > .x5-intro__media,
+body.core-page.case-page > .core-intro > .core-tracker-intro__media {
+  contain: size;
+}
+
+body.core-page.case-page > .core-intro > .echo-intro__media .echo-intro__cover-image {
+  max-width: 100%;
+}
+
+body.core-page.case-page > .case-body {
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  border-radius: var(--card-radius);
+  background: var(--case-card-bg);
+}
+
+@media (max-device-width: 1023px) {
+  body.core-page.case-page {
+    display: block;
+    padding: 0;
+  }
+}
