@@ -4678,22 +4678,20 @@ body.core-page--condensed:not(.case-page) > .core-intro {
 .core-page .core-nav__toggle:focus-visible,
 .core-page .core-nav__sublink:focus-visible { outline-color: #000000; }
 
-/* Active case pages: the anchor navigation is the bottom edge of the white
-   Case Body card. Left/right/bottom match the page padding so the menu aligns
-   with the card borders; the bottom corners reuse the shared card radius. */
+/* Active case pages: the fixed anchor navigation docks flush to the viewport
+   bottom and aligns horizontally with the Case Body card edges. Left/right use
+   the page padding; no extra vertical offset, margin, or transform is applied
+   beyond the shared show/hide transform. */
 .core-page.case-page .core-nav {
   left: var(--page-padding);
   right: var(--page-padding);
-  bottom: var(--page-padding);
+  bottom: 0;
   width: auto;
   max-width: none;
+  margin: 0;
   border-radius: 0 0 var(--card-radius) var(--card-radius);
   background: #ffffff;
   box-shadow: none;
-  transform: translateY(calc(100% + var(--page-padding)));
-}
-.core-page.case-page .core-nav.is-visible {
-  transform: translateY(0);
 }
 
 /* v428 — shared "Мой вклад" bullet list (from the CORE Tracker case). */
